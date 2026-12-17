@@ -1,0 +1,88 @@
+{
+  "meta": {
+    "name": "Enterprise-OS Design System",
+    "version": "2.1.0",
+    "organization": "[Nombre_Empresa]",
+    "description": "Fuente única de verdad visual para el Tablero Directivo Web, reportes y automatizaciones."
+  },
+  "colors": {
+    "primary": "#0F4C5C",
+    "primary_hover": "#0B3A47",
+    "primary_soft": "#E6F1F4",
+    "secondary": "#1E293B",
+    "accent": "#0284C7",
+    "accent_soft": "#E0F2FE",
+    "bg_canvas": "#F4F6F9",
+    "bg_surface": "#FFFFFF",
+    "bg_elevated": "#F8FAFC",
+    "bg_header": "#0F172A",
+    "text_primary": "#0F172A",
+    "text_secondary": "#334155",
+    "text_muted": "#64748B",
+    "text_inverse": "#F8FAFC",
+    "border_subtle": "#E2E8F0",
+    "border_strong": "#CBD5E1"
+  },
+  "kpi_semaforos": {
+    "VERDE": {
+      "label": "Óptimo",
+      "color": "#059669",
+      "bg": "#ECFDF5",
+      "text": "#065F46",
+      "border": "#A7F3D0"
+    },
+    "AMBAR": {
+      "label": "Preventivo",
+      "color": "#D97706",
+      "bg": "#FFFBEB",
+      "text": "#92400E",
+      "border": "#FDE68A"
+    },
+    "ROJO": {
+      "label": "Crítico",
+      "color": "#DC2626",
+      "bg": "#FEF2F2",
+      "text": "#991B1B",
+      "border": "#FECACA"
+    }
+  },
+  "typography": {
+    "font_sans": "'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif",
+    "font_mono": "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace",
+    "scale": {
+      "xs": "0.75rem",
+      "sm": "0.875rem",
+      "base": "1rem",
+      "lg": "1.125rem",
+      "xl": "1.25rem",
+      "2xl": "1.5rem",
+      "3xl": "1.875rem"
+    },
+    "weights": {
+      "regular": "400",
+      "medium": "500",
+      "semibold": "600",
+      "bold": "700"
+    },
+    "line_heights": {
+      "tight": "1.2",
+      "normal": "1.5",
+      "relaxed": "1.65"
+    }
+  },
+  "layout": {
+    "max_width": "1360px",
+    "radius_sm": "6px",
+    "radius_md": "10px",
+    "radius_lg": "14px",
+    "radius_pill": "9999px",
+    "spacing_xs": "0.25rem",
+    "spacing_sm": "0.5rem",
+    "spacing_md": "1rem",
+    "spacing_lg": "1.5rem",
+    "spacing_xl": "2rem",
+    "shadow_sm": "0 1px 2px rgba(15, 23, 42, 0.05)",
+    "shadow_md": "0 4px 12px rgba(15, 23, 42, 0.07)",
+    "transition_fast": "160ms cubic-bezier(0.22, 1, 0.36, 1)"
+  }
+}

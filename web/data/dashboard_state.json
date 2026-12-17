@@ -1,0 +1,1498 @@
+{
+  "meta": {
+    "empresa": "[Nombre_Empresa]",
+    "active_nicho": "servicios",
+    "correo_principal": "contacto@[Dominio]",
+    "version_framework": "2.1.0",
+    "generado_en": "2026-12-17T22:54:12.783072+00:00"
+  },
+  "correos_funcionales": {
+    "correo_principal": "contacto@[Dominio]",
+    "dominio": "[Dominio]",
+    "modo": "fase_inicial_alias",
+    "requiere_migracion_dominio": true,
+    "cuentas": {
+      "admin": "contacto+admin@[Dominio]",
+      "infra": "contacto+infra@[Dominio]",
+      "dev": "contacto+dev@[Dominio]",
+      "facturacion": "contacto+facturacion@[Dominio]",
+      "soporte": "contacto+soporte@[Dominio]"
+    },
+    "detalle_roles": [
+      {
+        "rol": "admin",
+        "correo": "contacto+admin@[Dominio]",
+        "descripcion": "Administración de identidad raíz, consolas principales y seguridad"
+      },
+      {
+        "rol": "infra",
+        "correo": "contacto+infra@[Dominio]",
+        "descripcion": "Cloud, DNS, servidores VPS, proxies y bases de datos"
+      },
+      {
+        "rol": "dev",
+        "correo": "contacto+dev@[Dominio]",
+        "descripcion": "Repositorios GitHub, licencias de desarrollo y CI/CD"
+      },
+      {
+        "rol": "facturacion",
+        "correo": "contacto+facturacion@[Dominio]",
+        "descripcion": "Pasarelas de pago, cobranza, nómina y facturación electrónica"
+      },
+      {
+        "rol": "soporte",
+        "correo": "contacto+soporte@[Dominio]",
+        "descripcion": "Mesa de ayuda, PQRS y atención a clientes"
+      }
+    ],
+    "matriz_propiedad_herramientas": {
+      "google_workspace_drive": {
+        "rol_responsable": "admin",
+        "correo_asignado": "contacto+admin@[Dominio]"
+      },
+      "github_organizacion": {
+        "rol_responsable": "dev",
+        "correo_asignado": "contacto+dev@[Dominio]"
+      },
+      "hostinger_vps_hosting": {
+        "rol_responsable": "infra",
+        "correo_asignado": "contacto+infra@[Dominio]"
+      },
+      "cloudflare_dns_proxy": {
+        "rol_responsable": "infra",
+        "correo_asignado": "contacto+infra@[Dominio]"
+      },
+      "pasarelas_y_banca": {
+        "rol_responsable": "facturacion",
+        "correo_asignado": "contacto+facturacion@[Dominio]"
+      },
+      "crm_y_mesa_ayuda": {
+        "rol_responsable": "soporte",
+        "correo_asignado": "contacto+soporte@[Dominio]"
+      },
+      "notion_workspace": {
+        "rol_responsable": "admin",
+        "correo_asignado": "contacto+admin@[Dominio]"
+      },
+      "whatsapp_business": {
+        "rol_responsable": "soporte",
+        "correo_asignado": "contacto+soporte@[Dominio]"
+      }
+    },
+    "reglas_seguridad": {
+      "mfa_2fa_obligatorio": true,
+      "principio_minimo_privilegio": true,
+      "offboarding_max_horas": 24,
+      "prohibir_secretos_en_texto_plano": true
+    }
+  },
+  "whatsapp_capas": [
+    {
+      "capa_id": "capa_1",
+      "nombre": "[Nombre_Empresa] — Operación (Comunidad Interna)",
+      "participantes": "Solo Empleados y Agente IA (cero externos)",
+      "grupos": [
+        "Avisos_y_KPIs",
+        "Relevos_IA_y_Tareas",
+        "Operacion_y_Proyectos",
+        "Soporte_Tech_y_Cambios"
+      ],
+      "regla_seguridad": "Prohibido acceso a clientes/proveedores; guarda alertas QA y CHG."
+    },
+    {
+      "capa_id": "capa_2",
+      "nombre": "[Nombre_Empresa] x [Cliente/Proveedor] (Grupos Individuales)",
+      "participantes": "Equipo asignado + 1 único tercero por grupo",
+      "grupos": [
+        "[Nombre_Empresa] x [Stakeholder]"
+      ],
+      "regla_seguridad": "Aislamiento total; nunca mezclar clientes en una misma comunidad."
+    },
+    {
+      "capa_id": "capa_3",
+      "nombre": "[Nombre_Empresa] — Canal Oficial (Difusión Pública)",
+      "participantes": "Público general y prospectos (números ocultos)",
+      "grupos": [
+        "[Nombre_Empresa] — Canal Oficial"
+      ],
+      "regla_seguridad": "Solo contenido aprobado desde 05_Activos_Digitales_y_Marca; cero datos financieros o internos."
+    }
+  ],
+  "nichos": {
+    "servicios": {
+      "nicho_id": "servicios",
+      "nombre_nicho": "Servicios y Consultoría",
+      "carpeta_blueprint": "01_Servicios_y_Consultoria",
+      "codigos_ciiu": [
+        "7020",
+        "6920",
+        "7490",
+        "6202"
+      ],
+      "indice_salud_global_pct": 93.4,
+      "indicadores": [
+        {
+          "dimension": "Identidad & Marca",
+          "codigo": "KPI-ID-01",
+          "nombre": "Activos Digitales, Web y Correos Funcionales",
+          "actual": 80.0,
+          "meta": 90.0,
+          "unidad": "%",
+          "inverso": false,
+          "cumplimiento_pct": 88.9,
+          "semaforo": "AMBAR",
+          "metrica_sectorial": "Portafolio B2B y kit corporativo"
+        },
+        {
+          "dimension": "Legal & Cumplimiento",
+          "codigo": "KPI-LEG-01",
+          "nombre": "Formalización CCB, RUT y Contratos ANS",
+          "actual": 85.0,
+          "meta": 100.0,
+          "unidad": "%",
+          "inverso": false,
+          "cumplimiento_pct": 85.0,
+          "semaforo": "AMBAR",
+          "metrica_sectorial": "Cruce CCB↔RUT↔Banca y SLA activos"
+        },
+        {
+          "dimension": "Financiero & Runway",
+          "codigo": "KPI-FIN-01",
+          "nombre": "Runway de Caja Disponible",
+          "actual": 5.2,
+          "meta": 6.0,
+          "unidad": "meses",
+          "inverso": false,
+          "cumplimiento_pct": 86.7,
+          "semaforo": "AMBAR",
+          "metrica_sectorial": "Margen por proyecto: 34% | Horas facturables: 76%"
+        },
+        {
+          "dimension": "Sostenibilidad ESG",
+          "codigo": "KPI-ESG-01",
+          "nombre": "Cero Papel, Habeas Data y SG-SST",
+          "actual": 88.0,
+          "meta": 85.0,
+          "unidad": "%",
+          "inverso": false,
+          "cumplimiento_pct": 100.0,
+          "semaforo": "VERDE",
+          "metrica_sectorial": "Firma electrónica 100% y SG-SST al día"
+        },
+        {
+          "dimension": "Inventario & Activos",
+          "codigo": "KPI-INV-01",
+          "nombre": "Disponibilidad de Licencias y Capacidad Consultora",
+          "actual": 96.0,
+          "meta": 95.0,
+          "unidad": "%",
+          "inverso": false,
+          "cumplimiento_pct": 100.0,
+          "semaforo": "VERDE",
+          "metrica_sectorial": "Tasa de retención de clientes: 92%"
+        },
+        {
+          "dimension": "Costos & SaaS",
+          "codigo": "KPI-CST-01",
+          "nombre": "Desviación Presupuestal y Control SaaS",
+          "actual": 3.8,
+          "meta": 5.0,
+          "unidad": "%",
+          "inverso": true,
+          "cumplimiento_pct": 100.0,
+          "semaforo": "VERDE",
+          "metrica_sectorial": "Auditoría mensual de herramientas sin uso >30d"
+        }
+      ],
+      "contabilidad": {
+        "moneda": "USD",
+        "saldo_inicial_caja": 12000.0,
+        "total_ingresos": 16300.0,
+        "total_salidas": 3650.0,
+        "caja_disponible": 24650.0,
+        "burn_rate_mensual": 3650.0,
+        "runway_meses": 6.75,
+        "movimientos_totales": 4,
+        "movimientos_conciliados": 3,
+        "proyeccion_30_60_90": {
+          "30d": {
+            "saldo_proyectado": 27500.0,
+            "cobros_esperados": 6500.0,
+            "egresos_proyectados": 3650.0,
+            "semaforo": "VERDE"
+          },
+          "60d": {
+            "saldo_proyectado": 26050.0,
+            "cobros_esperados": 8700.0,
+            "egresos_proyectados": 7300.0,
+            "semaforo": "VERDE"
+          },
+          "90d": {
+            "saldo_proyectado": 22400.0,
+            "cobros_esperados": 8700.0,
+            "egresos_proyectados": 10950.0,
+            "semaforo": "VERDE"
+          }
+        },
+        "concentracion_clientes_pct": {
+          "[Cliente_A_Consultoria]": 58.28,
+          "[Cliente_B_Servicios]": 41.72
+        },
+        "alertas": [
+          {
+            "area": "Concentración de Cliente",
+            "nivel": "ROJO",
+            "detalle": "[Cliente_A_Consultoria] representa 58.28% de los ingresos operativos (umbral máximo 35.0%)."
+          },
+          {
+            "area": "Concentración de Cliente",
+            "nivel": "ROJO",
+            "detalle": "[Cliente_B_Servicios] representa 41.72% de los ingresos operativos (umbral máximo 35.0%)."
+          },
+          {
+            "area": "Soporte Documental Contable",
+            "nivel": "AMBAR",
+            "detalle": "1 movimiento(s) sin documento_soporte_id (MOV-202612-004): bloqueo para pasar a Conciliado."
+          }
+        ],
+        "movimientos": [
+          {
+            "id_movimiento": "MOV-202612-001",
+            "fecha": "2026-12-05",
+            "tipo": "Ingreso",
+            "categoria": "Operativo",
+            "monto": 9500.0,
+            "tercero": "[Cliente_A_Consultoria]",
+            "proyecto_id": "PRJ-01",
+            "documento_soporte_id": "FIN_FAC_Factura001_2026-12-05_v1.pdf",
+            "estado_conciliacion": "Conciliado",
+            "horas_registro": 1.0,
+            "notas": "Anticipo contrato marco de asesoría."
+          },
+          {
+            "id_movimiento": "MOV-202612-002",
+            "fecha": "2026-12-08",
+            "tipo": "Ingreso",
+            "categoria": "Operativo",
+            "monto": 6800.0,
+            "tercero": "[Cliente_B_Servicios]",
+            "proyecto_id": "PRJ-01",
+            "documento_soporte_id": "FIN_FAC_Factura002_2026-12-08_v1.pdf",
+            "estado_conciliacion": "Conciliado",
+            "horas_registro": 1.0,
+            "notas": "Hito de diagnóstico organizacional."
+          },
+          {
+            "id_movimiento": "MOV-202612-003",
+            "fecha": "2026-12-10",
+            "tipo": "Salida",
+            "categoria": "Nómina",
+            "monto": 3200.0,
+            "tercero": "[Equipo_Consultor]",
+            "proyecto_id": "PRJ-01",
+            "documento_soporte_id": "THU_FAC_NominaDic_2026-12-10_v1.pdf",
+            "estado_conciliacion": "Conciliado",
+            "horas_registro": 1.0,
+            "notas": "Honorarios y seguridad social equipo."
+          },
+          {
+            "id_movimiento": "MOV-202612-004",
+            "fecha": "2026-12-14",
+            "tipo": "Salida",
+            "categoria": "SaaS_Tech",
+            "monto": 450.0,
+            "tercero": "[Proveedor_Cloud_SaaS]",
+            "proyecto_id": "PRJ-01",
+            "documento_soporte_id": null,
+            "estado_conciliacion": "Pendiente",
+            "horas_registro": 1.0,
+            "notas": "Pendiente adjuntar factura SaaS para conciliar."
+          }
+        ]
+      },
+      "radar_metricas": {
+        "diversificacion_clientes": 72,
+        "runway_liquidez": 82,
+        "salud_cartera": 88,
+        "continuidad_sops": 85,
+        "eficiencia_saas": 90,
+        "cero_papel_digital": 94,
+        "bienestar_sgsst": 86,
+        "etica_datos_ia": 92
+      },
+      "radar_alertas": [
+        {
+          "area": "Runway Financiero",
+          "nivel": "AMBAR",
+          "detalle": "Runway en zona preventiva (5.2 meses; meta >= 6 meses)."
+        }
+      ],
+      "reglas_esg": [
+        "Protocolo Cero Papel y firma electrónica legal en propuestas y actas",
+        "Cumplimiento obligatorio 100% SG-SST y balance de cargas del equipo",
+        "Política de Habeas Data y confidencialidad en expedientes de clientes",
+        "Disposición certificada de RAEE en equipos de cómputo"
+      ],
+      "tareas": [
+        {
+          "ID_Item": "PRJ-01",
+          "Tipo_Nivel": "Proyecto",
+          "Nombre_Iniciativa": "Puesta en Marcha y Gobernanza Enterprise-OS — [Nombre_Empresa]",
+          "Dominio_Principal": "07_Operacion_Comercial_y_KPIs",
+          "Ruta_Destino_Drive": "07_Operacion_Comercial_y_KPIs/03_Proyectos_Activos/PRJ-01_Gobernanza",
+          "Archivos_a_Modificar": "Ficha_Maestra; Registro_Proyectos_y_Tareas",
+          "Tipo_Ejecucion": "Humano",
+          "Stakeholder_ID": "STK-01 (Dirección General)",
+          "Responsable": "Dirección General",
+          "Ejecutor_ID": "EMP-DIR-01",
+          "Revisor_QA_ID": "IA-CHIEF-STAFF",
+          "Entregar_A_ID": "EMP-FIN-01",
+          "Accion_IA_Post_Entrega": "Verificar consistencia global de Ficha Maestra y habilitar apertura bancaria.",
+          "Fecha_Inicio": "2026-12-16",
+          "Fecha_Vencimiento": "2027-01-31",
+          "Avance_%": 40,
+          "Estado": "En Progreso",
+          "Notas_y_Dependencias": "Proyecto base de formalización legal, bancaria y operativa."
+        },
+        {
+          "ID_Item": "ACT-01-01",
+          "Tipo_Nivel": "Actividad",
+          "Nombre_Iniciativa": "Cierre de brechas CCB, RUT y Vinculación [Entidad_Bancaria]",
+          "Dominio_Principal": "03_Banca_y_Finanzas",
+          "Ruta_Destino_Drive": "03_Banca_y_Finanzas/01_Vinculacion_Bancaria",
+          "Archivos_a_Modificar": "CCB; RUT; Certificacion_Bancaria",
+          "Tipo_Ejecucion": "Humano",
+          "Stakeholder_ID": "STK-02 (Representación Legal)",
+          "Responsable": "Representante Legal",
+          "Ejecutor_ID": "EMP-LEG-01",
+          "Revisor_QA_ID": "IA-CHIEF-STAFF",
+          "Entregar_A_ID": "EMP-DIR-01",
+          "Accion_IA_Post_Entrega": "Ejecutar cruce CCB↔RUT↔Banca carácter por carácter y actualizar KPI Legal.",
+          "Fecha_Inicio": "2026-12-16",
+          "Fecha_Vencimiento": "2026-12-30",
+          "Avance_%": 75,
+          "Estado": "En Revisión QA",
+          "Notas_y_Dependencias": "Requiere coincidencia exacta carácter por carácter CCB↔RUT↔Banca."
+        },
+        {
+          "ID_Item": "TAR-01-01-A",
+          "Tipo_Nivel": "Tarea",
+          "Nombre_Iniciativa": "Generar mapa espejo de correos y sincronizar design_tokens.json a CSS",
+          "Dominio_Principal": "05_Activos_Digitales_y_Marca",
+          "Ruta_Destino_Drive": "05_Activos_Digitales_y_Marca/01_Logos_e_Identidad_Visual",
+          "Archivos_a_Modificar": "config/design_tokens.json; web/css/tokens.css",
+          "Tipo_Ejecucion": "Máquina IA",
+          "Stakeholder_ID": "STK-01 (Dirección General)",
+          "Responsable": "Enterprise-OS Agent",
+          "Ejecutor_ID": "IA-CHIEF-STAFF",
+          "Revisor_QA_ID": "EMP-DIR-01",
+          "Entregar_A_ID": "EMP-DEV-01",
+          "Accion_IA_Post_Entrega": "Desplegar tokens validados en staging y notificar en Capa 1 Relevos_IA_y_Tareas.",
+          "Fecha_Inicio": "2026-12-16",
+          "Fecha_Vencimiento": "2026-12-20",
+          "Avance_%": 100,
+          "Estado": "Completado",
+          "Notas_y_Dependencias": "Ejecutado tras validar correo principal corporativo."
+        },
+        {
+          "ID_Item": "TAR-01-02-B",
+          "Tipo_Nivel": "Tarea",
+          "Nombre_Iniciativa": "Configurar plantillas de contratos ANS/SLA y alertas CCB 60/90 días",
+          "Dominio_Principal": "08_Proyectos_y_ANS",
+          "Ruta_Destino_Drive": "08_Proyectos_y_ANS/02_Contratos_Marco_y_SLA",
+          "Archivos_a_Modificar": "LEG_CON_ContratoMarco_v1.docx; business_rules.yaml",
+          "Tipo_Ejecucion": "Máquina IA",
+          "Stakeholder_ID": "STK-03 (Líder Jurídico)",
+          "Responsable": "Enterprise-OS Agent",
+          "Ejecutor_ID": "IA-CHIEF-STAFF",
+          "Revisor_QA_ID": "EMP-LEG-01",
+          "Entregar_A_ID": "EMP-OPS-01",
+          "Accion_IA_Post_Entrega": "Habilitar portafolio comercial y registrar vencimientos en Calendario Maestro Notion.",
+          "Fecha_Inicio": "2026-12-17",
+          "Fecha_Vencimiento": "2026-12-28",
+          "Avance_%": 45,
+          "Estado": "Pendiente",
+          "Notas_y_Dependencias": "Requiere revisión jurídica humana antes de firma con cliente."
+        }
+      ]
+    },
+    "comercio": {
+      "nicho_id": "comercio",
+      "nombre_nicho": "Comercio, Retail y E-commerce",
+      "carpeta_blueprint": "02_Comercio_y_Ecommerce",
+      "codigos_ciiu": [
+        "4711",
+        "4791",
+        "4690",
+        "4771"
+      ],
+      "indice_salud_global_pct": 86.2,
+      "indicadores": [
+        {
+          "dimension": "Identidad & Marca",
+          "codigo": "KPI-ID-01",
+          "nombre": "Tienda Web, Catálogo Digital y Empaque",
+          "actual": 92.0,
+          "meta": 90.0,
+          "unidad": "%",
+          "inverso": false,
+          "cumplimiento_pct": 100.0,
+          "semaforo": "VERDE",
+          "metrica_sectorial": "Conversión e-commerce y fichas SKU completas"
+        },
+        {
+          "dimension": "Legal & Cumplimiento",
+          "codigo": "KPI-LEG-01",
+          "nombre": "Estatuto del Consumidor, CCB y Facturación POS/FE",
+          "actual": 90.0,
+          "meta": 100.0,
+          "unidad": "%",
+          "inverso": false,
+          "cumplimiento_pct": 90.0,
+          "semaforo": "AMBAR",
+          "metrica_sectorial": "Derecho de retracto y garantías publicadas"
+        },
+        {
+          "dimension": "Financiero & Runway",
+          "codigo": "KPI-FIN-01",
+          "nombre": "Runway de Capital de Trabajo",
+          "actual": 4.4,
+          "meta": 6.0,
+          "unidad": "meses",
+          "inverso": false,
+          "cumplimiento_pct": 73.3,
+          "semaforo": "AMBAR",
+          "metrica_sectorial": "Ticket promedio y conciliación de pasarelas"
+        },
+        {
+          "dimension": "Sostenibilidad ESG",
+          "codigo": "KPI-ESG-01",
+          "nombre": "Empaques Circulares y Proveedores Sostenibles",
+          "actual": 74.0,
+          "meta": 85.0,
+          "unidad": "%",
+          "inverso": false,
+          "cumplimiento_pct": 87.1,
+          "semaforo": "AMBAR",
+          "metrica_sectorial": "% pedidos en empaque reciclable/biodegradable"
+        },
+        {
+          "dimension": "Inventario & Activos",
+          "codigo": "KPI-INV-01",
+          "nombre": "Disponibilidad SKU sobre Punto de Reorden",
+          "actual": 82.0,
+          "meta": 95.0,
+          "unidad": "%",
+          "inverso": false,
+          "cumplimiento_pct": 86.3,
+          "semaforo": "AMBAR",
+          "metrica_sectorial": "Rotación de inventario y merma operativa (<2%)"
+        },
+        {
+          "dimension": "Costos & SaaS",
+          "codigo": "KPI-CST-01",
+          "nombre": "Desviación Logística, Comisiones y SaaS",
+          "actual": 6.2,
+          "meta": 5.0,
+          "unidad": "%",
+          "inverso": true,
+          "cumplimiento_pct": 80.6,
+          "semaforo": "AMBAR",
+          "metrica_sectorial": "Costo de envío sobre ventas y ERP/CRM"
+        }
+      ],
+      "contabilidad": {
+        "moneda": "USD",
+        "saldo_inicial_caja": 18500.0,
+        "total_ingresos": 14200.0,
+        "total_salidas": 7400.0,
+        "caja_disponible": 25300.0,
+        "burn_rate_mensual": 7400.0,
+        "runway_meses": 3.42,
+        "movimientos_totales": 3,
+        "movimientos_conciliados": 2,
+        "proyeccion_30_60_90": {
+          "30d": {
+            "saldo_proyectado": 22100.0,
+            "cobros_esperados": 4200.0,
+            "egresos_proyectados": 7400.0,
+            "semaforo": "AMBAR"
+          },
+          "60d": {
+            "saldo_proyectado": 15600.0,
+            "cobros_esperados": 5100.0,
+            "egresos_proyectados": 14800.0,
+            "semaforo": "AMBAR"
+          },
+          "90d": {
+            "saldo_proyectado": 8200.0,
+            "cobros_esperados": 5100.0,
+            "egresos_proyectados": 22200.0,
+            "semaforo": "AMBAR"
+          }
+        },
+        "concentracion_clientes_pct": {
+          "[Canal_Ecommerce_Directo]": 100.0
+        },
+        "alertas": [
+          {
+            "area": "Runway Financiero",
+            "nivel": "AMBAR",
+            "detalle": "Runway preventivo de 3.42 meses (meta >= 6.0 meses)."
+          },
+          {
+            "area": "Concentración de Cliente",
+            "nivel": "ROJO",
+            "detalle": "[Canal_Ecommerce_Directo] representa 100.0% de los ingresos operativos (umbral máximo 35.0%)."
+          },
+          {
+            "area": "Soporte Documental Contable",
+            "nivel": "AMBAR",
+            "detalle": "1 movimiento(s) sin documento_soporte_id (MOV-202612-003): bloqueo para pasar a Conciliado."
+          }
+        ],
+        "movimientos": [
+          {
+            "id_movimiento": "MOV-202612-001",
+            "fecha": "2026-12-06",
+            "tipo": "Ingreso",
+            "categoria": "Operativo",
+            "monto": 14200.0,
+            "tercero": "[Canal_Ecommerce_Directo]",
+            "proyecto_id": "PRJ-01",
+            "documento_soporte_id": "FIN_FAC_CierrePasarela_2026-12-06_v1.pdf",
+            "estado_conciliacion": "Conciliado",
+            "horas_registro": 1.0,
+            "notas": "Liquidación semanal de ventas SKU."
+          },
+          {
+            "id_movimiento": "MOV-202612-002",
+            "fecha": "2026-12-11",
+            "tipo": "Salida",
+            "categoria": "Proveedores",
+            "monto": 6100.0,
+            "tercero": "[Proveedor_Inventario_Principal]",
+            "proyecto_id": "PRJ-01",
+            "documento_soporte_id": "FIN_FAC_CompraLoteSKU_2026-12-11_v1.pdf",
+            "estado_conciliacion": "Conciliado",
+            "horas_registro": 1.0,
+            "notas": "Reposición de inventario sobre punto de reorden."
+          },
+          {
+            "id_movimiento": "MOV-202612-003",
+            "fecha": "2026-12-15",
+            "tipo": "Salida",
+            "categoria": "Operativo",
+            "monto": 1300.0,
+            "tercero": "[Operador_Logistico_PlanA]",
+            "proyecto_id": "ACT-01-01",
+            "documento_soporte_id": null,
+            "estado_conciliacion": "Pendiente",
+            "horas_registro": 1.0,
+            "notas": "Falta factura soporte de guías de despacho."
+          }
+        ]
+      },
+      "radar_metricas": {
+        "diversificacion_clientes": 92,
+        "runway_liquidez": 73,
+        "salud_cartera": 86,
+        "continuidad_sops": 78,
+        "eficiencia_saas": 80,
+        "cero_papel_digital": 76,
+        "bienestar_sgsst": 82,
+        "etica_datos_ia": 85
+      },
+      "radar_alertas": [
+        {
+          "area": "Runway Financiero",
+          "nivel": "AMBAR",
+          "detalle": "Runway en zona preventiva (4.4 meses; meta >= 6 meses)."
+        }
+      ],
+      "reglas_esg": [
+        "Sustitución progresiva hacia empaques reciclables o biodegradables",
+        "Trazabilidad documental de proveedores y control de merma operativa",
+        "Políticas claras de devoluciones, retracto y garantías al consumidor",
+        "Optimización de rutas de última milla y eficiencia energética en bodega"
+      ],
+      "tareas": [
+        {
+          "ID_Item": "PRJ-01",
+          "Tipo_Nivel": "Proyecto",
+          "Nombre_Iniciativa": "Despliegue Comercial Omnicanal — [Nombre_Empresa]",
+          "Dominio_Principal": "07_Operacion_Comercial_y_KPIs",
+          "Ruta_Destino_Drive": "07_Operacion_Comercial_y_KPIs/03_Proyectos_Activos/PRJ-01_Omnicanal",
+          "Archivos_a_Modificar": "Catalogo_SKU; Registro_Proyectos_y_Tareas",
+          "Tipo_Ejecucion": "Humano",
+          "Stakeholder_ID": "STK-01 (Dirección Comercial)",
+          "Responsable": "Gerencia Comercial",
+          "Ejecutor_ID": "EMP-COM-01",
+          "Revisor_QA_ID": "IA-CHIEF-STAFF",
+          "Entregar_A_ID": "EMP-OPS-01",
+          "Accion_IA_Post_Entrega": "Sincronizar catálogo SKU y activar alertas de punto de reorden.",
+          "Fecha_Inicio": "2026-12-16",
+          "Fecha_Vencimiento": "2027-01-25",
+          "Avance_%": 55,
+          "Estado": "En Progreso",
+          "Notas_y_Dependencias": "Incluye carga de SKU, puntos de reorden y pasarela."
+        },
+        {
+          "ID_Item": "ACT-01-01",
+          "Tipo_Nivel": "Actividad",
+          "Nombre_Iniciativa": "Configuración de punto de reorden y alertas de merma SKU",
+          "Dominio_Principal": "09_Inventario_y_Logistica",
+          "Ruta_Destino_Drive": "09_Inventario_y_Logistica/01_Despachos_y_Guias",
+          "Archivos_a_Modificar": "OPS_MAN_CatalogoSKU.xlsx; Dashboard_KPIs",
+          "Tipo_Ejecucion": "Máquina IA",
+          "Stakeholder_ID": "STK-04 (Operaciones y Bodega)",
+          "Responsable": "Enterprise-OS Agent",
+          "Ejecutor_ID": "IA-CHIEF-STAFF",
+          "Revisor_QA_ID": "EMP-OPS-01",
+          "Entregar_A_ID": "EMP-FIN-01",
+          "Accion_IA_Post_Entrega": "Notificar stock crítico en Capa 1 y verificar proveedor Plan B.",
+          "Fecha_Inicio": "2026-12-16",
+          "Fecha_Vencimiento": "2026-12-27",
+          "Avance_%": 70,
+          "Estado": "En Revisión QA",
+          "Notas_y_Dependencias": "Dispara alerta cuando stock cae bajo umbral mínimo."
+        },
+        {
+          "ID_Item": "TAR-01-01-A",
+          "Tipo_Nivel": "Tarea",
+          "Nombre_Iniciativa": "Validación física de bodega y empaques circulares con proveedores",
+          "Dominio_Principal": "09_Inventario_y_Logistica",
+          "Ruta_Destino_Drive": "09_Inventario_y_Logistica/02_Devoluciones_y_Garantias",
+          "Archivos_a_Modificar": "Matriz_Proveedores_Sostenibles.csv",
+          "Tipo_Ejecucion": "Humano",
+          "Stakeholder_ID": "STK-04 (Operaciones y Bodega)",
+          "Responsable": "Jefe de Logística",
+          "Ejecutor_ID": "EMP-OPS-01",
+          "Revisor_QA_ID": "EMP-DIR-01",
+          "Entregar_A_ID": "IA-CHIEF-STAFF",
+          "Accion_IA_Post_Entrega": "Actualizar indicador ESG de empaques circulares en Dashboard KPI.",
+          "Fecha_Inicio": "2026-12-17",
+          "Fecha_Vencimiento": "2027-01-05",
+          "Avance_%": 35,
+          "Estado": "Pendiente",
+          "Notas_y_Dependencias": "Requiere certificados ambientales de proveedor de empaque."
+        }
+      ]
+    },
+    "manufactura_agro": {
+      "nicho_id": "manufactura_agro",
+      "nombre_nicho": "Manufactura y Agroindustria",
+      "carpeta_blueprint": "03_Manufactura_y_Agro",
+      "codigos_ciiu": [
+        "1089",
+        "0113",
+        "2599",
+        "2229"
+      ],
+      "indice_salud_global_pct": 97.0,
+      "indicadores": [
+        {
+          "dimension": "Identidad & Marca",
+          "codigo": "KPI-ID-01",
+          "nombre": "Etiquetado Técnico, Trazabilidad y Marca B2B",
+          "actual": 85.0,
+          "meta": 90.0,
+          "unidad": "%",
+          "inverso": false,
+          "cumplimiento_pct": 94.4,
+          "semaforo": "AMBAR",
+          "metrica_sectorial": "Fichas técnicas y códigos de lote estandarizados"
+        },
+        {
+          "dimension": "Legal & Cumplimiento",
+          "codigo": "KPI-LEG-01",
+          "nombre": "Licencias Ambientales, Sanitarias y CCB",
+          "actual": 95.0,
+          "meta": 100.0,
+          "unidad": "%",
+          "inverso": false,
+          "cumplimiento_pct": 95.0,
+          "semaforo": "AMBAR",
+          "metrica_sectorial": "Permisos ambientales e INVIMA/ICA vigentes"
+        },
+        {
+          "dimension": "Financiero & Runway",
+          "codigo": "KPI-FIN-01",
+          "nombre": "Runway Operativo y Flujo de Planta",
+          "actual": 5.8,
+          "meta": 6.0,
+          "unidad": "meses",
+          "inverso": false,
+          "cumplimiento_pct": 96.7,
+          "semaforo": "AMBAR",
+          "metrica_sectorial": "Costo unitario de producción vs estándar"
+        },
+        {
+          "dimension": "Sostenibilidad ESG",
+          "codigo": "KPI-ESG-01",
+          "nombre": "Huella Hídrica, Energética y Gestión de Residuos",
+          "actual": 86.0,
+          "meta": 85.0,
+          "unidad": "%",
+          "inverso": false,
+          "cumplimiento_pct": 100.0,
+          "semaforo": "VERDE",
+          "metrica_sectorial": "OEE: 79% | Desperdicio de lote: 2.1%"
+        },
+        {
+          "dimension": "Inventario & Activos",
+          "codigo": "KPI-INV-01",
+          "nombre": "Disponibilidad de Materias Primas (BOM)",
+          "actual": 91.0,
+          "meta": 95.0,
+          "unidad": "%",
+          "inverso": false,
+          "cumplimiento_pct": 95.8,
+          "semaforo": "AMBAR",
+          "metrica_sectorial": "Trazabilidad 100% de insumos críticos"
+        },
+        {
+          "dimension": "Costos & SaaS",
+          "codigo": "KPI-CST-01",
+          "nombre": "Desviación de Costo Unitario y Energía",
+          "actual": 4.4,
+          "meta": 5.0,
+          "unidad": "%",
+          "inverso": true,
+          "cumplimiento_pct": 100.0,
+          "semaforo": "VERDE",
+          "metrica_sectorial": "Control de merma y mantenimiento preventivo"
+        }
+      ],
+      "contabilidad": {
+        "moneda": "USD",
+        "saldo_inicial_caja": 32000.0,
+        "total_ingresos": 22000.0,
+        "total_salidas": 9500.0,
+        "caja_disponible": 44500.0,
+        "burn_rate_mensual": 9500.0,
+        "runway_meses": 4.68,
+        "movimientos_totales": 3,
+        "movimientos_conciliados": 3,
+        "proyeccion_30_60_90": {
+          "30d": {
+            "saldo_proyectado": 46500.0,
+            "cobros_esperados": 11500.0,
+            "egresos_proyectados": 9500.0,
+            "semaforo": "VERDE"
+          },
+          "60d": {
+            "saldo_proyectado": 40500.0,
+            "cobros_esperados": 15000.0,
+            "egresos_proyectados": 19000.0,
+            "semaforo": "VERDE"
+          },
+          "90d": {
+            "saldo_proyectado": 31000.0,
+            "cobros_esperados": 15000.0,
+            "egresos_proyectados": 28500.0,
+            "semaforo": "VERDE"
+          }
+        },
+        "concentracion_clientes_pct": {
+          "[Comprador_Mayorista_A]": 100.0
+        },
+        "alertas": [
+          {
+            "area": "Runway Financiero",
+            "nivel": "AMBAR",
+            "detalle": "Runway preventivo de 4.68 meses (meta >= 6.0 meses)."
+          },
+          {
+            "area": "Concentración de Cliente",
+            "nivel": "ROJO",
+            "detalle": "[Comprador_Mayorista_A] representa 100.0% de los ingresos operativos (umbral máximo 35.0%)."
+          }
+        ],
+        "movimientos": [
+          {
+            "id_movimiento": "MOV-202612-001",
+            "fecha": "2026-12-04",
+            "tipo": "Ingreso",
+            "categoria": "Operativo",
+            "monto": 22000.0,
+            "tercero": "[Comprador_Mayorista_A]",
+            "proyecto_id": "PRJ-01",
+            "documento_soporte_id": "FIN_FAC_DespachoLote01_2026-12-04_v1.pdf",
+            "estado_conciliacion": "Conciliado",
+            "horas_registro": 1.0,
+            "notas": "Entrega de lote industrial con trazabilidad."
+          },
+          {
+            "id_movimiento": "MOV-202612-002",
+            "fecha": "2026-12-09",
+            "tipo": "Salida",
+            "categoria": "Proveedores",
+            "monto": 7400.0,
+            "tercero": "[Proveedor_MateriaPrima]",
+            "proyecto_id": "PRJ-01",
+            "documento_soporte_id": "FIN_FAC_InsumosBOM_2026-12-09_v1.pdf",
+            "estado_conciliacion": "Conciliado",
+            "horas_registro": 1.0,
+            "notas": "Compra de materia prima certificada."
+          },
+          {
+            "id_movimiento": "MOV-202612-003",
+            "fecha": "2026-12-13",
+            "tipo": "Salida",
+            "categoria": "Nómina",
+            "monto": 2100.0,
+            "tercero": "[Operarios_Planta]",
+            "proyecto_id": "PRJ-01",
+            "documento_soporte_id": "THU_FAC_PlanillaPlanta_2026-12-13_v1.pdf",
+            "estado_conciliacion": "Conciliado",
+            "horas_registro": 1.0,
+            "notas": "Nómina operativa y SG-SST."
+          }
+        ]
+      },
+      "radar_metricas": {
+        "diversificacion_clientes": 76,
+        "runway_liquidez": 88,
+        "salud_cartera": 82,
+        "continuidad_sops": 91,
+        "eficiencia_saas": 84,
+        "cero_papel_digital": 72,
+        "bienestar_sgsst": 93,
+        "etica_datos_ia": 85
+      },
+      "radar_alertas": [
+        {
+          "area": "Runway Financiero",
+          "nivel": "AMBAR",
+          "detalle": "Runway en zona preventiva (5.8 meses; meta >= 6 meses)."
+        }
+      ],
+      "reglas_esg": [
+        "Trazabilidad documental de origen de materias primas y lotes",
+        "Medición mensual de huella hídrica, consumo eléctrico y combustibles",
+        "Gestión certificada de residuos industriales, peligrosos u orgánicos",
+        "Cumplimiento estricto de seguridad industrial y SG-SST en planta o campo"
+      ],
+      "tareas": [
+        {
+          "ID_Item": "PRJ-01",
+          "Tipo_Nivel": "Proyecto",
+          "Nombre_Iniciativa": "Trazabilidad Industrial, BOM y Sostenibilidad — [Nombre_Empresa]",
+          "Dominio_Principal": "08_Ingenieria_BOM_y_Planta",
+          "Ruta_Destino_Drive": "08_Ingenieria_BOM_y_Planta/01_Listas_Materiales_BOM",
+          "Archivos_a_Modificar": "BOM_Maestro; Licencias_Ambientales",
+          "Tipo_Ejecucion": "Humano",
+          "Stakeholder_ID": "STK-01 (Dirección de Planta)",
+          "Responsable": "Gerente de Operaciones",
+          "Ejecutor_ID": "EMP-OPS-01",
+          "Revisor_QA_ID": "IA-CHIEF-STAFF",
+          "Entregar_A_ID": "EMP-CAL-01",
+          "Accion_IA_Post_Entrega": "Validar recetas BOM, lotes mínimos y disparar monitoreo ambiental.",
+          "Fecha_Inicio": "2026-12-16",
+          "Fecha_Vencimiento": "2027-02-10",
+          "Avance_%": 45,
+          "Estado": "En Progreso",
+          "Notas_y_Dependencias": "Estandariza recetas BOM y seguimiento de desperdicio."
+        },
+        {
+          "ID_Item": "ACT-01-01",
+          "Tipo_Nivel": "Actividad",
+          "Nombre_Iniciativa": "Automatizar cálculo de OEE, costo unitario y alerta de desperdicio",
+          "Dominio_Principal": "07_Operacion_Comercial_y_KPIs",
+          "Ruta_Destino_Drive": "07_Operacion_Comercial_y_KPIs/01_Tableros_e_Indicadores",
+          "Archivos_a_Modificar": "Dashboard_KPIs; Reporte_Consumo_Hidrico",
+          "Tipo_Ejecucion": "Máquina IA",
+          "Stakeholder_ID": "STK-05 (Calidad y Ambiental)",
+          "Responsable": "Enterprise-OS Agent",
+          "Ejecutor_ID": "IA-CHIEF-STAFF",
+          "Revisor_QA_ID": "EMP-CAL-01",
+          "Entregar_A_ID": "EMP-DIR-01",
+          "Accion_IA_Post_Entrega": "Publicar resumen OEE y huella hídrica en Capa 1 Avisos_y_KPIs.",
+          "Fecha_Inicio": "2026-12-17",
+          "Fecha_Vencimiento": "2026-12-29",
+          "Avance_%": 80,
+          "Estado": "En Revisión QA",
+          "Notas_y_Dependencias": "Sincroniza lecturas de consumo energético e hídrico."
+        },
+        {
+          "ID_Item": "TAR-01-01-A",
+          "Tipo_Nivel": "Tarea",
+          "Nombre_Iniciativa": "Inspección de puntos críticos SG-SST y plan de proveedores Plan B",
+          "Dominio_Principal": "04_Talento_Humano_y_Empleados",
+          "Ruta_Destino_Drive": "04_Talento_Humano_y_Empleados/02_SG_SST_y_Bienestar",
+          "Archivos_a_Modificar": "THU_SOP_MatrizRiesgosPlanta.pdf",
+          "Tipo_Ejecucion": "Humano",
+          "Stakeholder_ID": "STK-06 (Responsable SG-SST)",
+          "Responsable": "Coordinador HSE",
+          "Ejecutor_ID": "EMP-HSE-01",
+          "Revisor_QA_ID": "EMP-OPS-01",
+          "Entregar_A_ID": "IA-CHIEF-STAFF",
+          "Accion_IA_Post_Entrega": "Verificar existencia de proveedor Plan B en cada insumo crítico.",
+          "Fecha_Inicio": "2026-12-18",
+          "Fecha_Vencimiento": "2027-01-08",
+          "Avance_%": 50,
+          "Estado": "Pendiente",
+          "Notas_y_Dependencias": "Validar disponibilidad de proveedores alternos de materia prima."
+        }
+      ]
+    },
+    "tecnologia_saas": {
+      "nicho_id": "tecnologia_saas",
+      "nombre_nicho": "Tecnología y SaaS",
+      "carpeta_blueprint": "04_Tecnologia_y_SaaS",
+      "codigos_ciiu": [
+        "6201",
+        "6202",
+        "6311",
+        "5820"
+      ],
+      "indice_salud_global_pct": 100.0,
+      "indicadores": [
+        {
+          "dimension": "Identidad & Marca",
+          "codigo": "KPI-ID-01",
+          "nombre": "Design System, Portal Web y Documentación API",
+          "actual": 96.0,
+          "meta": 90.0,
+          "unidad": "%",
+          "inverso": false,
+          "cumplimiento_pct": 100.0,
+          "semaforo": "VERDE",
+          "metrica_sectorial": "Tokens sincronizados y portal productivo"
+        },
+        {
+          "dimension": "Legal & Cumplimiento",
+          "codigo": "KPI-LEG-01",
+          "nombre": "Propiedad Intelectual, Habeas Data y SLA",
+          "actual": 100.0,
+          "meta": 100.0,
+          "unidad": "%",
+          "inverso": false,
+          "cumplimiento_pct": 100.0,
+          "semaforo": "VERDE",
+          "metrica_sectorial": "Cesión de PI y cumplimiento GDPR/Habeas Data"
+        },
+        {
+          "dimension": "Financiero & Runway",
+          "codigo": "KPI-FIN-01",
+          "nombre": "Runway Neto de Operación SaaS",
+          "actual": 8.5,
+          "meta": 6.0,
+          "unidad": "meses",
+          "inverso": false,
+          "cumplimiento_pct": 100.0,
+          "semaforo": "VERDE",
+          "metrica_sectorial": "Churn: 2.1% | Relación LTV/CAC: 4.2x | MRR en alza"
+        },
+        {
+          "dimension": "Sostenibilidad ESG",
+          "codigo": "KPI-ESG-01",
+          "nombre": "Green Hosting, 2FA/RBAC y Cero Papel",
+          "actual": 92.0,
+          "meta": 85.0,
+          "unidad": "%",
+          "inverso": false,
+          "cumplimiento_pct": 100.0,
+          "semaforo": "VERDE",
+          "metrica_sectorial": "Infraestructura eficiente y 100% 2FA activo"
+        },
+        {
+          "dimension": "Inventario & Activos",
+          "codigo": "KPI-INV-01",
+          "nombre": "Disponibilidad de Plataforma (Uptime SLA)",
+          "actual": 99.8,
+          "meta": 99.5,
+          "unidad": "%",
+          "inverso": false,
+          "cumplimiento_pct": 100.0,
+          "semaforo": "VERDE",
+          "metrica_sectorial": "Backups automáticos verificados semanalmente"
+        },
+        {
+          "dimension": "Costos & SaaS",
+          "codigo": "KPI-CST-01",
+          "nombre": "Desviación Cloud, APIs y Licencias SaaS",
+          "actual": 2.9,
+          "meta": 5.0,
+          "unidad": "%",
+          "inverso": true,
+          "cumplimiento_pct": 100.0,
+          "semaforo": "VERDE",
+          "metrica_sectorial": "Cero herramientas duplicadas o inactivas >30d"
+        }
+      ],
+      "contabilidad": {
+        "moneda": "USD",
+        "saldo_inicial_caja": 45000.0,
+        "total_ingresos": 15500.0,
+        "total_salidas": 7050.0,
+        "caja_disponible": 53450.0,
+        "burn_rate_mensual": 7050.0,
+        "runway_meses": 7.58,
+        "movimientos_totales": 3,
+        "movimientos_conciliados": 3,
+        "proyeccion_30_60_90": {
+          "30d": {
+            "saldo_proyectado": 58400.0,
+            "cobros_esperados": 12000.0,
+            "egresos_proyectados": 7050.0,
+            "semaforo": "VERDE"
+          },
+          "60d": {
+            "saldo_proyectado": 52850.0,
+            "cobros_esperados": 13500.0,
+            "egresos_proyectados": 14100.0,
+            "semaforo": "VERDE"
+          },
+          "90d": {
+            "saldo_proyectado": 45800.0,
+            "cobros_esperados": 13500.0,
+            "egresos_proyectados": 21150.0,
+            "semaforo": "VERDE"
+          }
+        },
+        "concentracion_clientes_pct": {
+          "[Suscripciones_MRR_Cohort]": 100.0
+        },
+        "alertas": [
+          {
+            "area": "Concentración de Cliente",
+            "nivel": "ROJO",
+            "detalle": "[Suscripciones_MRR_Cohort] representa 100.0% de los ingresos operativos (umbral máximo 35.0%)."
+          }
+        ],
+        "movimientos": [
+          {
+            "id_movimiento": "MOV-202612-001",
+            "fecha": "2026-12-03",
+            "tipo": "Ingreso",
+            "categoria": "Operativo",
+            "monto": 15500.0,
+            "tercero": "[Suscripciones_MRR_Cohort]",
+            "proyecto_id": "PRJ-01",
+            "documento_soporte_id": "FIN_FAC_StripeRecurrente_2026-12-03_v1.pdf",
+            "estado_conciliacion": "Conciliado",
+            "horas_registro": 1.0,
+            "notas": "Cobro consolidado MRR mensual."
+          },
+          {
+            "id_movimiento": "MOV-202612-002",
+            "fecha": "2026-12-07",
+            "tipo": "Salida",
+            "categoria": "SaaS_Tech",
+            "monto": 1850.0,
+            "tercero": "[Cloud_Hosting_y_APIs]",
+            "proyecto_id": "PRJ-01",
+            "documento_soporte_id": "FIN_FAC_FacturaCloud_2026-12-07_v1.pdf",
+            "estado_conciliacion": "Conciliado",
+            "horas_registro": 1.0,
+            "notas": "Infraestructura cloud, DNS Cloudflare y VPS."
+          },
+          {
+            "id_movimiento": "MOV-202612-003",
+            "fecha": "2026-12-12",
+            "tipo": "Salida",
+            "categoria": "Nómina",
+            "monto": 5200.0,
+            "tercero": "[Equipo_Ingenieria]",
+            "proyecto_id": "PRJ-01",
+            "documento_soporte_id": "THU_FAC_NominaTech_2026-12-12_v1.pdf",
+            "estado_conciliacion": "Conciliado",
+            "horas_registro": 1.0,
+            "notas": "Nómina ingeniería y producto."
+          }
+        ]
+      },
+      "radar_metricas": {
+        "diversificacion_clientes": 90,
+        "runway_liquidez": 95,
+        "salud_cartera": 94,
+        "continuidad_sops": 92,
+        "eficiencia_saas": 94,
+        "cero_papel_digital": 98,
+        "bienestar_sgsst": 89,
+        "etica_datos_ia": 96
+      },
+      "radar_alertas": [],
+      "reglas_esg": [
+        "Selección de proveedores cloud con certificación Green Hosting / energía renovable",
+        "Ciberseguridad obligatoria: 2FA en todas las cuentas, RBAC y rotación de secretos",
+        "Auditoría de licencias de código abierto y protección de Propiedad Intelectual",
+        "Operación 100% Cero Papel con firma electrónica y flujos CI/CD auditados"
+      ],
+      "tareas": [
+        {
+          "ID_Item": "PRJ-01",
+          "Tipo_Nivel": "Proyecto",
+          "Nombre_Iniciativa": "Plataforma Cloud, CI/CD y Telemetría SaaS — [Nombre_Empresa]",
+          "Dominio_Principal": "06_Software_y_Automatizacion",
+          "Ruta_Destino_Drive": "06_Software_y_Automatizacion/03_Desarrollo_y_Productos_Tech/04_Releases_y_Backups",
+          "Archivos_a_Modificar": "deploy.yml; design_tokens.json",
+          "Tipo_Ejecucion": "Máquina IA",
+          "Stakeholder_ID": "STK-01 (CTO / Líder Técnico)",
+          "Responsable": "Enterprise-OS Agent",
+          "Ejecutor_ID": "IA-CHIEF-STAFF",
+          "Revisor_QA_ID": "EMP-DEV-01",
+          "Entregar_A_ID": "EMP-DIR-01",
+          "Accion_IA_Post_Entrega": "Solicitar aprobación HITL para despliegue de producción en rama main.",
+          "Fecha_Inicio": "2026-12-16",
+          "Fecha_Vencimiento": "2026-12-26",
+          "Avance_%": 90,
+          "Estado": "En Revisión QA",
+          "Notas_y_Dependencias": "Despliegue automático en staging y aprobación humana en main."
+        },
+        {
+          "ID_Item": "ACT-01-01",
+          "Tipo_Nivel": "Actividad",
+          "Nombre_Iniciativa": "Auditoría de accesos 2FA, GitHub Org (dev@) y Cloudflare (infra@)",
+          "Dominio_Principal": "09_Cloud_Hosting_y_Seguridad",
+          "Ruta_Destino_Drive": "09_Cloud_Hosting_y_Seguridad/01_Cumplimiento_2FA_RBAC",
+          "Archivos_a_Modificar": "correos_funcionales.json; DEV_SOP_Seguridad.md",
+          "Tipo_Ejecucion": "Humano",
+          "Stakeholder_ID": "STK-02 (Seguridad e Infraestructura)",
+          "Responsable": "Líder de Infraestructura",
+          "Ejecutor_ID": "EMP-INFRA-01",
+          "Revisor_QA_ID": "IA-CHIEF-STAFF",
+          "Entregar_A_ID": "EMP-DEV-01",
+          "Accion_IA_Post_Entrega": "Validar 2FA en todas las CuentaAcceso y cero correos personales.",
+          "Fecha_Inicio": "2026-12-16",
+          "Fecha_Vencimiento": "2026-12-22",
+          "Avance_%": 100,
+          "Estado": "Completado",
+          "Notas_y_Dependencias": "Ningún recurso cloud vinculado a correos personales."
+        },
+        {
+          "ID_Item": "TAR-01-01-A",
+          "Tipo_Nivel": "Tarea",
+          "Nombre_Iniciativa": "Validar métricas MRR, Churn Rate y presupuesto de consumo de APIs",
+          "Dominio_Principal": "07_Operacion_Comercial_y_KPIs",
+          "Ruta_Destino_Drive": "07_Operacion_Comercial_y_KPIs/01_Tableros_e_Indicadores",
+          "Archivos_a_Modificar": "FIN_REP_UnitEconomics.csv",
+          "Tipo_Ejecucion": "Máquina IA",
+          "Stakeholder_ID": "STK-03 (Dirección Financiera)",
+          "Responsable": "Enterprise-OS Agent",
+          "Ejecutor_ID": "IA-CHIEF-STAFF",
+          "Revisor_QA_ID": "EMP-FIN-01",
+          "Entregar_A_ID": "EMP-DIR-01",
+          "Accion_IA_Post_Entrega": "Detectar SaaS sprawl >30d y actualizar tablero de runway.",
+          "Fecha_Inicio": "2026-12-17",
+          "Fecha_Vencimiento": "2026-12-24",
+          "Avance_%": 85,
+          "Estado": "En Progreso",
+          "Notas_y_Dependencias": "Alerta automática si CAC/LTV o gasto cloud supera umbral."
+        }
+      ]
+    },
+    "salud_educacion": {
+      "nicho_id": "salud_educacion",
+      "nombre_nicho": "Salud y Educación",
+      "carpeta_blueprint": "05_Salud_y_Educacion",
+      "codigos_ciiu": [
+        "8621",
+        "8699",
+        "8544",
+        "8551"
+      ],
+      "indice_salud_global_pct": 89.1,
+      "indicadores": [
+        {
+          "dimension": "Identidad & Marca",
+          "codigo": "KPI-ID-01",
+          "nombre": "Portal Institucional, Accesibilidad y Señalética",
+          "actual": 88.0,
+          "meta": 90.0,
+          "unidad": "%",
+          "inverso": false,
+          "cumplimiento_pct": 97.8,
+          "semaforo": "AMBAR",
+          "metrica_sectorial": "Canales oficiales de atención y PQRS"
+        },
+        {
+          "dimension": "Legal & Cumplimiento",
+          "codigo": "KPI-LEG-01",
+          "nombre": "Habilitación, Acreditación y Protocolos Regulados",
+          "actual": 94.0,
+          "meta": 100.0,
+          "unidad": "%",
+          "inverso": false,
+          "cumplimiento_pct": 94.0,
+          "semaforo": "AMBAR",
+          "metrica_sectorial": "Índice de cumplimiento normativo: 94%"
+        },
+        {
+          "dimension": "Financiero & Runway",
+          "codigo": "KPI-FIN-01",
+          "nombre": "Runway y Recaudo de Cartera Institucional",
+          "actual": 2.7,
+          "meta": 6.0,
+          "unidad": "meses",
+          "inverso": false,
+          "cumplimiento_pct": 45.0,
+          "semaforo": "ROJO",
+          "metrica_sectorial": "Alerta cartera >30d/60d activa; foco en liquidez"
+        },
+        {
+          "dimension": "Sostenibilidad ESG",
+          "codigo": "KPI-ESG-01",
+          "nombre": "Custodia Datos Sensibles, Bioseguridad y Bienestar",
+          "actual": 91.0,
+          "meta": 85.0,
+          "unidad": "%",
+          "inverso": false,
+          "cumplimiento_pct": 100.0,
+          "semaforo": "VERDE",
+          "metrica_sectorial": "Nivel de satisfacción (NPS): +68"
+        },
+        {
+          "dimension": "Inventario & Activos",
+          "codigo": "KPI-INV-01",
+          "nombre": "Capacidad Instalada y Disponibilidad de Insumos",
+          "actual": 93.0,
+          "meta": 95.0,
+          "unidad": "%",
+          "inverso": false,
+          "cumplimiento_pct": 97.9,
+          "semaforo": "AMBAR",
+          "metrica_sectorial": "Ocupación de agenda/aulas: 84%"
+        },
+        {
+          "dimension": "Costos & SaaS",
+          "codigo": "KPI-CST-01",
+          "nombre": "Desviación Presupuestal y Sistemas Clínicos/LMS",
+          "actual": 4.9,
+          "meta": 5.0,
+          "unidad": "%",
+          "inverso": true,
+          "cumplimiento_pct": 100.0,
+          "semaforo": "VERDE",
+          "metrica_sectorial": "Control de licencias LMS/Historia Clínica"
+        }
+      ],
+      "contabilidad": {
+        "moneda": "USD",
+        "saldo_inicial_caja": 11000.0,
+        "total_ingresos": 9200.0,
+        "total_salidas": 7500.0,
+        "caja_disponible": 12700.0,
+        "burn_rate_mensual": 7500.0,
+        "runway_meses": 1.69,
+        "movimientos_totales": 3,
+        "movimientos_conciliados": 3,
+        "proyeccion_30_60_90": {
+          "30d": {
+            "saldo_proyectado": 11000.0,
+            "cobros_esperados": 5800.0,
+            "egresos_proyectados": 7500.0,
+            "semaforo": "AMBAR"
+          },
+          "60d": {
+            "saldo_proyectado": 8400.0,
+            "cobros_esperados": 10700.0,
+            "egresos_proyectados": 15000.0,
+            "semaforo": "AMBAR"
+          },
+          "90d": {
+            "saldo_proyectado": 2100.0,
+            "cobros_esperados": 11900.0,
+            "egresos_proyectados": 22500.0,
+            "semaforo": "AMBAR"
+          }
+        },
+        "concentracion_clientes_pct": {
+          "[Convenio_Institucional_A]": 100.0
+        },
+        "alertas": [
+          {
+            "area": "Runway Financiero",
+            "nivel": "ROJO",
+            "detalle": "Runway crítico de 1.69 meses (< 3.0 meses de operación)."
+          },
+          {
+            "area": "Concentración de Cliente",
+            "nivel": "ROJO",
+            "detalle": "[Convenio_Institucional_A] representa 100.0% de los ingresos operativos (umbral máximo 35.0%)."
+          }
+        ],
+        "movimientos": [
+          {
+            "id_movimiento": "MOV-202612-001",
+            "fecha": "2026-12-02",
+            "tipo": "Ingreso",
+            "categoria": "Operativo",
+            "monto": 9200.0,
+            "tercero": "[Convenio_Institucional_A]",
+            "proyecto_id": "PRJ-01",
+            "documento_soporte_id": "FIN_FAC_Convenio01_2026-12-02_v1.pdf",
+            "estado_conciliacion": "Conciliado",
+            "horas_registro": 1.0,
+            "notas": "Pago parcial de servicios asistenciales/académicos."
+          },
+          {
+            "id_movimiento": "MOV-202612-002",
+            "fecha": "2026-12-10",
+            "tipo": "Salida",
+            "categoria": "Nómina",
+            "monto": 6100.0,
+            "tercero": "[Equipo_Especialistas]",
+            "proyecto_id": "PRJ-01",
+            "documento_soporte_id": "THU_FAC_Honorarios_2026-12-10_v1.pdf",
+            "estado_conciliacion": "Conciliado",
+            "horas_registro": 1.0,
+            "notas": "Honorarios profesionales y SG-SST."
+          },
+          {
+            "id_movimiento": "MOV-202612-003",
+            "fecha": "2026-12-14",
+            "tipo": "Salida",
+            "categoria": "Impuestos",
+            "monto": 1400.0,
+            "tercero": "[Autoridad_Tributaria]",
+            "proyecto_id": "ACT-01-01",
+            "documento_soporte_id": "FIN_FAC_Declaracion_2026-12-14_v1.pdf",
+            "estado_conciliacion": "Conciliado",
+            "horas_registro": 1.0,
+            "notas": "Cumplimiento fiscal mensual."
+          }
+        ]
+      },
+      "radar_metricas": {
+        "diversificacion_clientes": 78,
+        "runway_liquidez": 45,
+        "salud_cartera": 62,
+        "continuidad_sops": 94,
+        "eficiencia_saas": 85,
+        "cero_papel_digital": 88,
+        "bienestar_sgsst": 91,
+        "etica_datos_ia": 97
+      },
+      "radar_alertas": [
+        {
+          "area": "Runway Financiero",
+          "nivel": "ROJO",
+          "detalle": "Runway crítico de 2.7 meses (< 3 meses de operación)."
+        }
+      ],
+      "reglas_esg": [
+        "Custodia reforzada y cifrado obligatorio para datos sensibles y consentimientos",
+        "Cumplimiento de normativa de bioseguridad y disposición de residuos especiales",
+        "Vigencia permanente de habilitaciones, acreditaciones y estándares de calidad",
+        "Monitoreo de carga asistencial/docente para prevenir burnout del talento humano"
+      ],
+      "tareas": [
+        {
+          "ID_Item": "PRJ-01",
+          "Tipo_Nivel": "Proyecto",
+          "Nombre_Iniciativa": "Sistema de Habilitación, Calidad y Custodia de Datos — [Nombre_Empresa]",
+          "Dominio_Principal": "08_Habilitacion_REPS_y_Protocolos",
+          "Ruta_Destino_Drive": "08_Habilitacion_REPS_y_Protocolos/01_Acreditacion_y_Licencias",
+          "Archivos_a_Modificar": "Protocolos_Calidad; Matriz_Habilitacion",
+          "Tipo_Ejecucion": "Humano",
+          "Stakeholder_ID": "STK-01 (Dirección Científica / Académica)",
+          "Responsable": "Director de Calidad",
+          "Ejecutor_ID": "EMP-CAL-01",
+          "Revisor_QA_ID": "IA-CHIEF-STAFF",
+          "Entregar_A_ID": "EMP-DIR-01",
+          "Accion_IA_Post_Entrega": "Verificar cumplimiento documental y actualizar Calendario Maestro Notion.",
+          "Fecha_Inicio": "2026-12-16",
+          "Fecha_Vencimiento": "2027-01-20",
+          "Avance_%": 60,
+          "Estado": "En Progreso",
+          "Notas_y_Dependencias": "Auditoría documental previa a visita de habilitación."
+        },
+        {
+          "ID_Item": "ACT-01-01",
+          "Tipo_Nivel": "Actividad",
+          "Nombre_Iniciativa": "Plan de choque de recaudo de cartera >30d y mejora de runway",
+          "Dominio_Principal": "03_Banca_y_Finanzas",
+          "Ruta_Destino_Drive": "03_Banca_y_Finanzas/04_Cartera_y_Facturacion",
+          "Archivos_a_Modificar": "Flujo_Caja_90d.xlsx; Cartera_Vencida.csv",
+          "Tipo_Ejecucion": "Humano",
+          "Stakeholder_ID": "STK-03 (Dirección Financiera)",
+          "Responsable": "Tesorería",
+          "Ejecutor_ID": "EMP-FIN-01",
+          "Revisor_QA_ID": "EMP-DIR-01",
+          "Entregar_A_ID": "IA-CHIEF-STAFF",
+          "Accion_IA_Post_Entrega": "Recalcular runway 30/60/90d y emitir recordatorio por WhatsApp Capa 2 aislado.",
+          "Fecha_Inicio": "2026-12-16",
+          "Fecha_Vencimiento": "2026-12-31",
+          "Avance_%": 30,
+          "Estado": "Devuelto",
+          "Notas_y_Dependencias": "Runway por debajo de 3 meses activa alerta crítica."
+        },
+        {
+          "ID_Item": "TAR-01-01-A",
+          "Tipo_Nivel": "Tarea",
+          "Nombre_Iniciativa": "Generar recordatorios automáticos de vencimiento de pólizas y consentimientos",
+          "Dominio_Principal": "09_Gestion_Riesgo_Clinico_y_Academico",
+          "Ruta_Destino_Drive": "09_Gestion_Riesgo_Clinico_y_Academico",
+          "Archivos_a_Modificar": "Registro_Proyectos_y_Tareas; Alertas_Vigencia",
+          "Tipo_Ejecucion": "Máquina IA",
+          "Stakeholder_ID": "STK-02 (Oficial de Cumplimiento)",
+          "Responsable": "Enterprise-OS Agent",
+          "Ejecutor_ID": "IA-CHIEF-STAFF",
+          "Revisor_QA_ID": "EMP-LEG-01",
+          "Entregar_A_ID": "EMP-CAL-01",
+          "Accion_IA_Post_Entrega": "Programar alertas 45d/60d/90d en Calendario Maestro y Capa 1.",
+          "Fecha_Inicio": "2026-12-17",
+          "Fecha_Vencimiento": "2026-12-23",
+          "Avance_%": 90,
+          "Estado": "En Revisión QA",
+          "Notas_y_Dependencias": "Alertas a 45 días para pólizas y 60/90 días para CCB."
+        }
+      ]
+    }
+  },
+  "tickets_chg": [
+    {
+      "chg_id": "CHG-20261217-001",
+      "fecha_hora": "2026-12-17T22:54:12.783041+00:00",
+      "tipo_cambio": "Regla",
+      "solicitante": "Dirección General",
+      "nivel_impacto": "Alto",
+      "descripcion_antes": "Dominios base sin reglas contables ni relevos QA",
+      "descripcion_despues": "Activación de Contabilidad v2.1 (soporte obligatorio) y relevos Humano↔IA",
+      "archivos_impactados": [
+        "config/business_rules.yaml",
+        "src/models/accounting.py"
+      ],
+      "ruta_respaldo_historial": "backups/99_Historial_Reglas/business_rules_v1_2026-12-17.yaml",
+      "aprobado_por": "Dirección General",
+      "estado": "Ejecutado",
+      "promover_a_plantilla": "Sí"
+    },
+    {
+      "chg_id": "CHG-20261217-002",
+      "fecha_hora": "2026-12-17T22:54:12.783060+00:00",
+      "tipo_cambio": "Estilo/Marca",
+      "solicitante": "Líder de Marca",
+      "nivel_impacto": "Alto",
+      "descripcion_antes": "Tokens v1.0 sin módulo contable ni Kanban de relevos",
+      "descripcion_despues": "Actualización design_tokens.json v2.1 y propagación a web/css/tokens.css",
+      "archivos_impactados": [
+        "config/design_tokens.json",
+        "web/css/tokens.css"
+      ],
+      "ruta_respaldo_historial": "Pendiente de ejecución (bloqueado por HITL)",
+      "aprobado_por": "Pendiente de Aprobación Humana",
+      "estado": "En Revisión",
+      "promover_a_plantilla": "Pendiente"
+    },
+    {
+      "chg_id": "CHG-20261217-003",
+      "fecha_hora": "2026-12-17T22:54:12.783064+00:00",
+      "tipo_cambio": "Redes",
+      "solicitante": "Asistente Directivo IA",
+      "nivel_impacto": "Bajo",
+      "descripcion_antes": "Sin grilla para Canal Público WhatsApp Capa 3",
+      "descripcion_despues": "Borrador semanal aprobado para difusión en Capa 3 Canal Oficial",
+      "archivos_impactados": [
+        "05_Activos_Digitales_y_Marca/03_Canales_Web_y_Multimedia"
+      ],
+      "ruta_respaldo_historial": "N/A (borrador inicial)",
+      "aprobado_por": "Automático (Política Bajo Impacto)",
+      "estado": "Ejecutado",
+      "promover_a_plantilla": "No"
+    }
+  ]
+}

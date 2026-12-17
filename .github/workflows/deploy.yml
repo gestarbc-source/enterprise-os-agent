@@ -1,0 +1,138 @@
+name: Enterprise-OS CI/CD & Hosting Deploy
+
+on:
+  push:
+    branches:
+      - dev
+      - staging
+      - main
+  pull_request:
+    branches:
+      - staging
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-test:
+    name: Validar Tokens, Reglas y Suite Pytest
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Validar design_tokens.json y sincronía con web/css/tokens.css
+        run: |
+          python src/sync_tokens.py --check
+
+      - name: Auditoría rápida anti-secretos en el repositorio
+        run: |
+          if git ls-files | grep -E '(^\.env$|credentials.*\.json$|service_account.*\.json$|\.pem$|\.key$)'; then
+            echo "ERROR: Archivo sensible detectado en seguimiento Git."
+            exit 1
+          fi
+
+      - name: Compilar módulos Python y ejecutar pytest
+        run: |
+          python -m py_compile src/sync_tokens.py src/google_workspace.py src/enterprise_agent.py src/models/*.py src/workflows/*.py skills/change_manager.py
+          pytest -v
+
+      - name: Publicar artefacto estático web/
+        uses: actions/upload-artifact@v4
+        with:
+          name: enterprise-os-web-dist
+          path: web/
+          retention-days: 14
+
+  deploy-staging:
+    name: Despliegue Automático (dev / staging)
+    needs: validate-and-test
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/staging')
+    runs-on: ubuntu-latest
+    environment: staging
+
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Descargar artefacto web/ validado
+        uses: actions/download-artifact@v4
+        with:
+          name: enterprise-os-web-dist
+          path: web
+
+      - name: Desplegar Preview en Cloudflare Pages (si está configurado)
+        if: ${{ vars.ENABLE_CLOUDFLARE == 'true' }}
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy web --project-name=${{ secrets.CLOUDFLARE_PROJECT_NAME }} --branch=${{ github.ref_name }}
+
+      - name: Desplegar Staging en Hostinger vía FTP/FTPS (si está configurado)
+        if: ${{ vars.ENABLE_HOSTINGER == 'true' }}
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.HOSTINGER_FTP_SERVER }}
+          username: ${{ secrets.HOSTINGER_FTP_USERNAME }}
+          password: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
+          local-dir: ./web/
+          server-dir: /public_html/staging/
+
+      - name: Resumen de despliegue Staging
+        run: |
+          echo "Validación y empaquetado de web/ completados automáticamente para rama ${{ github.ref_name }}."
+
+  deploy-production:
+    name: Despliegue a Producción (main — Aprobación Manual HITL)
+    needs: validate-and-test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Descargar artefacto web/ aprobado
+        uses: actions/download-artifact@v4
+        with:
+          name: enterprise-os-web-dist
+          path: web
+
+      - name: Desplegar Producción en Cloudflare Pages
+        if: ${{ vars.ENABLE_CLOUDFLARE == 'true' }}
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy web --project-name=${{ secrets.CLOUDFLARE_PROJECT_NAME }} --branch=main
+
+      - name: Desplegar Producción en Hostinger vía FTP/FTPS
+        if: ${{ vars.ENABLE_HOSTINGER == 'true' }}
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.HOSTINGER_FTP_SERVER }}
+          username: ${{ secrets.HOSTINGER_FTP_USERNAME }}
+          password: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
+          local-dir: ./web/
+          server-dir: ${{ secrets.HOSTINGER_TARGET_DIR || '/public_html/' }}
+
+      - name: Registro final de despliegue aprobado
+        run: |
+          echo "Despliegue en rama main aprobado manualmente (HITL) y ejecutado correctamente."

@@ -1,0 +1,204 @@
+{
+  "nicho_id": "comercio",
+  "nombre_nicho": "Comercio, Retail y E-commerce",
+  "carpeta_blueprint": "02_Comercio_y_Ecommerce",
+  "codigos_ciiu_referencia": ["4711", "4791", "4690", "4771"],
+  "subcarpetas_adicionales": [
+    "08_Catalogo_SKU_y_Precios",
+    "09_Inventario_y_Logistica",
+    "09_Inventario_y_Logistica/01_Despachos_y_Guias",
+    "09_Inventario_y_Logistica/02_Devoluciones_y_Garantias",
+    "09_Inventario_y_Logistica/03_Pasarelas_de_Pago"
+  ],
+  "documentos_requeridos": [
+    {"codigo_area": "LEG", "tipo_doc": "CCB", "descripcion": "CertificadoExistenciaRepresentacion", "vigencia_dias": 90},
+    {"codigo_area": "FIN", "tipo_doc": "RUT", "descripcion": "RegistroUnicoTributario", "vigencia_dias": 365},
+    {"codigo_area": "OPS", "tipo_doc": "MAN", "descripcion": "CatalogoMaestroSKU_y_Precios", "vigencia_dias": 90},
+    {"codigo_area": "OPS", "tipo_doc": "POL", "descripcion": "PoliticaDevoluciones_y_Garantias", "vigencia_dias": 365},
+    {"codigo_area": "FIN", "tipo_doc": "CON", "descripcion": "ConvenioPasarelaPagos_y_Logistica", "vigencia_dias": 365}
+  ],
+  "kpis_especificos": [
+    {
+      "dimension": "Identidad & Marca",
+      "codigo": "KPI-ID-01",
+      "nombre": "Tienda Web, Catálogo Digital y Empaque",
+      "actual": 92.0,
+      "meta": 90.0,
+      "unidad": "%",
+      "inverso": false,
+      "metrica_sectorial": "Conversión e-commerce y fichas SKU completas"
+    },
+    {
+      "dimension": "Legal & Cumplimiento",
+      "codigo": "KPI-LEG-01",
+      "nombre": "Estatuto del Consumidor, CCB y Facturación POS/FE",
+      "actual": 90.0,
+      "meta": 100.0,
+      "unidad": "%",
+      "inverso": false,
+      "metrica_sectorial": "Derecho de retracto y garantías publicadas"
+    },
+    {
+      "dimension": "Financiero & Runway",
+      "codigo": "KPI-FIN-01",
+      "nombre": "Runway de Capital de Trabajo",
+      "actual": 4.4,
+      "meta": 6.0,
+      "unidad": "meses",
+      "inverso": false,
+      "metrica_sectorial": "Ticket promedio y conciliación de pasarelas"
+    },
+    {
+      "dimension": "Sostenibilidad ESG",
+      "codigo": "KPI-ESG-01",
+      "nombre": "Empaques Circulares y Proveedores Sostenibles",
+      "actual": 74.0,
+      "meta": 85.0,
+      "unidad": "%",
+      "inverso": false,
+      "metrica_sectorial": "% pedidos en empaque reciclable/biodegradable"
+    },
+    {
+      "dimension": "Inventario & Activos",
+      "codigo": "KPI-INV-01",
+      "nombre": "Disponibilidad SKU sobre Punto de Reorden",
+      "actual": 82.0,
+      "meta": 95.0,
+      "unidad": "%",
+      "inverso": false,
+      "metrica_sectorial": "Rotación de inventario y merma operativa (<2%)"
+    },
+    {
+      "dimension": "Costos & SaaS",
+      "codigo": "KPI-CST-01",
+      "nombre": "Desviación Logística, Comisiones y SaaS",
+      "actual": 6.2,
+      "meta": 5.0,
+      "unidad": "%",
+      "inverso": true,
+      "metrica_sectorial": "Costo de envío sobre ventas y ERP/CRM"
+    }
+  ],
+  "reglas_sostenibilidad_esg": [
+    "Sustitución progresiva hacia empaques reciclables o biodegradables",
+    "Trazabilidad documental de proveedores y control de merma operativa",
+    "Políticas claras de devoluciones, retracto y garantías al consumidor",
+    "Optimización de rutas de última milla y eficiencia energética en bodega"
+  ],
+  "radar_metricas_base": {
+    "diversificacion_clientes": 92,
+    "runway_liquidez": 73,
+    "salud_cartera": 86,
+    "continuidad_sops": 78,
+    "eficiencia_saas": 80,
+    "cero_papel_digital": 76,
+    "bienestar_sgsst": 82,
+    "etica_datos_ia": 85
+  },
+  "contabilidad_base": {
+    "saldo_inicial_caja": 18500.0,
+    "cuentas_por_cobrar_30d": 4200.0,
+    "cuentas_por_cobrar_60d": 900.0,
+    "cuentas_por_cobrar_90d": 0.0,
+    "movimientos_iniciales": [
+      {
+        "id_movimiento": "MOV-202612-001",
+        "fecha": "2026-12-06",
+        "tipo": "Ingreso",
+        "categoria": "Operativo",
+        "monto": 14200.0,
+        "tercero": "[Canal_Ecommerce_Directo]",
+        "proyecto_id": "PRJ-01",
+        "documento_soporte_id": "FIN_FAC_CierrePasarela_2026-12-06_v1.pdf",
+        "estado_conciliacion": "Conciliado",
+        "notas": "Liquidación semanal de ventas SKU."
+      },
+      {
+        "id_movimiento": "MOV-202612-002",
+        "fecha": "2026-12-11",
+        "tipo": "Salida",
+        "categoria": "Proveedores",
+        "monto": 6100.0,
+        "tercero": "[Proveedor_Inventario_Principal]",
+        "proyecto_id": "PRJ-01",
+        "documento_soporte_id": "FIN_FAC_CompraLoteSKU_2026-12-11_v1.pdf",
+        "estado_conciliacion": "Conciliado",
+        "notas": "Reposición de inventario sobre punto de reorden."
+      },
+      {
+        "id_movimiento": "MOV-202612-003",
+        "fecha": "2026-12-15",
+        "tipo": "Salida",
+        "categoria": "Operativo",
+        "monto": 1300.0,
+        "tercero": "[Operador_Logistico_PlanA]",
+        "proyecto_id": "ACT-01-01",
+        "documento_soporte_id": "",
+        "estado_conciliacion": "Pendiente",
+        "notas": "Falta factura soporte de guías de despacho."
+      }
+    ]
+  },
+  "backlog_onboarding": [
+    {
+      "ID_Item": "PRJ-01",
+      "Tipo_Nivel": "Proyecto",
+      "Nombre_Iniciativa": "Despliegue Comercial Omnicanal — [Nombre_Empresa]",
+      "Dominio_Principal": "07_Operacion_Comercial_y_KPIs",
+      "Ruta_Destino_Drive": "07_Operacion_Comercial_y_KPIs/03_Proyectos_Activos/PRJ-01_Omnicanal",
+      "Archivos_a_Modificar": "Catalogo_SKU; Registro_Proyectos_y_Tareas",
+      "Tipo_Ejecucion": "Humano",
+      "Stakeholder_ID": "STK-01 (Dirección Comercial)",
+      "Responsable": "Gerencia Comercial",
+      "Ejecutor_ID": "EMP-COM-01",
+      "Revisor_QA_ID": "IA-CHIEF-STAFF",
+      "Entregar_A_ID": "EMP-OPS-01",
+      "Accion_IA_Post_Entrega": "Sincronizar catálogo SKU y activar alertas de punto de reorden.",
+      "Fecha_Inicio": "2026-12-16",
+      "Fecha_Vencimiento": "2027-01-25",
+      "Avance_%": 55,
+      "Estado": "En Progreso",
+      "Notas_y_Dependencias": "Incluye carga de SKU, puntos de reorden y pasarela."
+    },
+    {
+      "ID_Item": "ACT-01-01",
+      "Tipo_Nivel": "Actividad",
+      "Nombre_Iniciativa": "Configuración de punto de reorden y alertas de merma SKU",
+      "Dominio_Principal": "09_Inventario_y_Logistica",
+      "Ruta_Destino_Drive": "09_Inventario_y_Logistica/01_Despachos_y_Guias",
+      "Archivos_a_Modificar": "OPS_MAN_CatalogoSKU.xlsx; Dashboard_KPIs",
+      "Tipo_Ejecucion": "Máquina IA",
+      "Stakeholder_ID": "STK-04 (Operaciones y Bodega)",
+      "Responsable": "Enterprise-OS Agent",
+      "Ejecutor_ID": "IA-CHIEF-STAFF",
+      "Revisor_QA_ID": "EMP-OPS-01",
+      "Entregar_A_ID": "EMP-FIN-01",
+      "Accion_IA_Post_Entrega": "Notificar stock crítico en Capa 1 y verificar proveedor Plan B.",
+      "Fecha_Inicio": "2026-12-16",
+      "Fecha_Vencimiento": "2026-12-27",
+      "Avance_%": 70,
+      "Estado": "En Revisión QA",
+      "Notas_y_Dependencias": "Dispara alerta cuando stock cae bajo umbral mínimo."
+    },
+    {
+      "ID_Item": "TAR-01-01-A",
+      "Tipo_Nivel": "Tarea",
+      "Nombre_Iniciativa": "Validación física de bodega y empaques circulares con proveedores",
+      "Dominio_Principal": "09_Inventario_y_Logistica",
+      "Ruta_Destino_Drive": "09_Inventario_y_Logistica/02_Devoluciones_y_Garantias",
+      "Archivos_a_Modificar": "Matriz_Proveedores_Sostenibles.csv",
+      "Tipo_Ejecucion": "Humano",
+      "Stakeholder_ID": "STK-04 (Operaciones y Bodega)",
+      "Responsable": "Jefe de Logística",
+      "Ejecutor_ID": "EMP-OPS-01",
+      "Revisor_QA_ID": "EMP-DIR-01",
+      "Entregar_A_ID": "IA-CHIEF-STAFF",
+      "Accion_IA_Post_Entrega": "Actualizar indicador ESG de empaques circulares en Dashboard KPI.",
+      "Fecha_Inicio": "2026-12-17",
+      "Fecha_Vencimiento": "2027-01-05",
+      "Avance_%": 35,
+      "Estado": "Pendiente",
+      "Notas_y_Dependencias": "Requiere certificados ambientales de proveedor de empaque."
+    }
+  ]
+}

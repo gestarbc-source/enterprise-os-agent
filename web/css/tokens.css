@@ -1,0 +1,89 @@
+/* =============================================================================
+ * Enterprise-OS Design System v2.1.0
+ * ARCHIVO GENERADO AUTOMATICAMENTE DESDE config/design_tokens.json
+ * NO EDITAR MANUALMENTE — Ejecute: python src/sync_tokens.py
+ * ============================================================================= */
+
+:root {
+  /* Colores de Marca, Superficies y Tipografía */
+  --eos-color-primary: #0F4C5C;
+  --eos-color-primary-hover: #0B3A47;
+  --eos-color-primary-soft: #E6F1F4;
+  --eos-color-secondary: #1E293B;
+  --eos-color-accent: #0284C7;
+  --eos-color-accent-soft: #E0F2FE;
+  --eos-color-bg-canvas: #F4F6F9;
+  --eos-color-bg-surface: #FFFFFF;
+  --eos-color-bg-elevated: #F8FAFC;
+  --eos-color-bg-header: #0F172A;
+  --eos-color-text-primary: #0F172A;
+  --eos-color-text-secondary: #334155;
+  --eos-color-text-muted: #64748B;
+  --eos-color-text-inverse: #F8FAFC;
+  --eos-color-border-subtle: #E2E8F0;
+  --eos-color-border-strong: #CBD5E1;
+
+  /* Semáforos KPI (Verde / Ámbar / Rojo) */
+  --kpi-verde-color: #059669;
+  --kpi-verde-bg: #ECFDF5;
+  --kpi-verde-text: #065F46;
+  --kpi-verde-border: #A7F3D0;
+  --kpi-ambar-color: #D97706;
+  --kpi-ambar-bg: #FFFBEB;
+  --kpi-ambar-text: #92400E;
+  --kpi-ambar-border: #FDE68A;
+  --kpi-rojo-color: #DC2626;
+  --kpi-rojo-bg: #FEF2F2;
+  --kpi-rojo-text: #991B1B;
+  --kpi-rojo-border: #FECACA;
+
+  /* Tipografía */
+  --eos-font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --eos-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --eos-text-xs: 0.75rem;
+  --eos-text-sm: 0.875rem;
+  --eos-text-base: 1rem;
+  --eos-text-lg: 1.125rem;
+  --eos-text-xl: 1.25rem;
+  --eos-text-2xl: 1.5rem;
+  --eos-text-3xl: 1.875rem;
+  --eos-weight-regular: 400;
+  --eos-weight-medium: 500;
+  --eos-weight-semibold: 600;
+  --eos-weight-bold: 700;
+  --eos-leading-tight: 1.2;
+  --eos-leading-normal: 1.5;
+  --eos-leading-relaxed: 1.65;
+
+  /* Layout, Espaciado y Elevación */
+  --eos-max-width: 1360px;
+  --eos-radius-sm: 6px;
+  --eos-radius-md: 10px;
+  --eos-radius-lg: 14px;
+  --eos-radius-pill: 9999px;
+  --eos-spacing-xs: 0.25rem;
+  --eos-spacing-sm: 0.5rem;
+  --eos-spacing-md: 1rem;
+  --eos-spacing-lg: 1.5rem;
+  --eos-spacing-xl: 2rem;
+  --eos-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --eos-shadow-md: 0 4px 12px rgba(15, 23, 42, 0.07);
+  --eos-transition-fast: 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Clases utilitarias de Semáforos KPI */
+.semaforo-verde {
+  color: var(--kpi-verde-text);
+  background-color: var(--kpi-verde-bg);
+  border-color: var(--kpi-verde-border);
+}
+.semaforo-ambar {
+  color: var(--kpi-ambar-text);
+  background-color: var(--kpi-ambar-bg);
+  border-color: var(--kpi-ambar-border);
+}
+.semaforo-rojo {
+  color: var(--kpi-rojo-text);
+  background-color: var(--kpi-rojo-bg);
+  border-color: var(--kpi-rojo-border);
+}

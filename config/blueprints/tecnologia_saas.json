@@ -1,0 +1,205 @@
+{
+  "nicho_id": "tecnologia_saas",
+  "nombre_nicho": "Tecnología y SaaS",
+  "carpeta_blueprint": "04_Tecnologia_y_SaaS",
+  "codigos_ciiu_referencia": ["6201", "6202", "6311", "5820"],
+  "subcarpetas_adicionales": [
+    "08_Ingenieria_Repositorios_GitHub",
+    "08_Ingenieria_Repositorios_GitHub/01_Arquitectura_y_API_Docs",
+    "08_Ingenieria_Repositorios_GitHub/02_Runbooks_y_Incidentes",
+    "09_Cloud_Hosting_y_Seguridad",
+    "09_Cloud_Hosting_y_Seguridad/01_Cumplimiento_2FA_RBAC",
+    "09_Cloud_Hosting_y_Seguridad/02_Licenciamiento_y_PI"
+  ],
+  "documentos_requeridos": [
+    {"codigo_area": "LEG", "tipo_doc": "CCB", "descripcion": "CertificadoExistenciaRepresentacion", "vigencia_dias": 90},
+    {"codigo_area": "DEV", "tipo_doc": "SOP", "descripcion": "PoliticaSeguridad_2FA_RBAC_y_CI_CD", "vigencia_dias": 180},
+    {"codigo_area": "LEG", "tipo_doc": "CON", "descripcion": "TerminosServicio_SLA_y_TratamientoDatos", "vigencia_dias": 365},
+    {"codigo_area": "DEV", "tipo_doc": "MAN", "descripcion": "ArquitecturaCloud_y_DisasterRecovery", "vigencia_dias": 180},
+    {"codigo_area": "FIN", "tipo_doc": "REP", "descripcion": "UnitEconomics_MRR_Churn_CAC_LTV", "vigencia_dias": 30}
+  ],
+  "kpis_especificos": [
+    {
+      "dimension": "Identidad & Marca",
+      "codigo": "KPI-ID-01",
+      "nombre": "Design System, Portal Web y Documentación API",
+      "actual": 96.0,
+      "meta": 90.0,
+      "unidad": "%",
+      "inverso": false,
+      "metrica_sectorial": "Tokens sincronizados y portal productivo"
+    },
+    {
+      "dimension": "Legal & Cumplimiento",
+      "codigo": "KPI-LEG-01",
+      "nombre": "Propiedad Intelectual, Habeas Data y SLA",
+      "actual": 100.0,
+      "meta": 100.0,
+      "unidad": "%",
+      "inverso": false,
+      "metrica_sectorial": "Cesión de PI y cumplimiento GDPR/Habeas Data"
+    },
+    {
+      "dimension": "Financiero & Runway",
+      "codigo": "KPI-FIN-01",
+      "nombre": "Runway Neto de Operación SaaS",
+      "actual": 8.5,
+      "meta": 6.0,
+      "unidad": "meses",
+      "inverso": false,
+      "metrica_sectorial": "Churn: 2.1% | Relación LTV/CAC: 4.2x | MRR en alza"
+    },
+    {
+      "dimension": "Sostenibilidad ESG",
+      "codigo": "KPI-ESG-01",
+      "nombre": "Green Hosting, 2FA/RBAC y Cero Papel",
+      "actual": 92.0,
+      "meta": 85.0,
+      "unidad": "%",
+      "inverso": false,
+      "metrica_sectorial": "Infraestructura eficiente y 100% 2FA activo"
+    },
+    {
+      "dimension": "Inventario & Activos",
+      "codigo": "KPI-INV-01",
+      "nombre": "Disponibilidad de Plataforma (Uptime SLA)",
+      "actual": 99.8,
+      "meta": 99.5,
+      "unidad": "%",
+      "inverso": false,
+      "metrica_sectorial": "Backups automáticos verificados semanalmente"
+    },
+    {
+      "dimension": "Costos & SaaS",
+      "codigo": "KPI-CST-01",
+      "nombre": "Desviación Cloud, APIs y Licencias SaaS",
+      "actual": 2.9,
+      "meta": 5.0,
+      "unidad": "%",
+      "inverso": true,
+      "metrica_sectorial": "Cero herramientas duplicadas o inactivas >30d"
+    }
+  ],
+  "reglas_sostenibilidad_esg": [
+    "Selección de proveedores cloud con certificación Green Hosting / energía renovable",
+    "Ciberseguridad obligatoria: 2FA en todas las cuentas, RBAC y rotación de secretos",
+    "Auditoría de licencias de código abierto y protección de Propiedad Intelectual",
+    "Operación 100% Cero Papel con firma electrónica y flujos CI/CD auditados"
+  ],
+  "radar_metricas_base": {
+    "diversificacion_clientes": 90,
+    "runway_liquidez": 95,
+    "salud_cartera": 94,
+    "continuidad_sops": 92,
+    "eficiencia_saas": 94,
+    "cero_papel_digital": 98,
+    "bienestar_sgsst": 89,
+    "etica_datos_ia": 96
+  },
+  "contabilidad_base": {
+    "saldo_inicial_caja": 45000.0,
+    "cuentas_por_cobrar_30d": 12000.0,
+    "cuentas_por_cobrar_60d": 1500.0,
+    "cuentas_por_cobrar_90d": 0.0,
+    "movimientos_iniciales": [
+      {
+        "id_movimiento": "MOV-202612-001",
+        "fecha": "2026-12-03",
+        "tipo": "Ingreso",
+        "categoria": "Operativo",
+        "monto": 15500.0,
+        "tercero": "[Suscripciones_MRR_Cohort]",
+        "proyecto_id": "PRJ-01",
+        "documento_soporte_id": "FIN_FAC_StripeRecurrente_2026-12-03_v1.pdf",
+        "estado_conciliacion": "Conciliado",
+        "notas": "Cobro consolidado MRR mensual."
+      },
+      {
+        "id_movimiento": "MOV-202612-002",
+        "fecha": "2026-12-07",
+        "tipo": "Salida",
+        "categoria": "SaaS_Tech",
+        "monto": 1850.0,
+        "tercero": "[Cloud_Hosting_y_APIs]",
+        "proyecto_id": "PRJ-01",
+        "documento_soporte_id": "FIN_FAC_FacturaCloud_2026-12-07_v1.pdf",
+        "estado_conciliacion": "Conciliado",
+        "notas": "Infraestructura cloud, DNS Cloudflare y VPS."
+      },
+      {
+        "id_movimiento": "MOV-202612-003",
+        "fecha": "2026-12-12",
+        "tipo": "Salida",
+        "categoria": "Nómina",
+        "monto": 5200.0,
+        "tercero": "[Equipo_Ingenieria]",
+        "proyecto_id": "PRJ-01",
+        "documento_soporte_id": "THU_FAC_NominaTech_2026-12-12_v1.pdf",
+        "estado_conciliacion": "Conciliado",
+        "notas": "Nómina ingeniería y producto."
+      }
+    ]
+  },
+  "backlog_onboarding": [
+    {
+      "ID_Item": "PRJ-01",
+      "Tipo_Nivel": "Proyecto",
+      "Nombre_Iniciativa": "Plataforma Cloud, CI/CD y Telemetría SaaS — [Nombre_Empresa]",
+      "Dominio_Principal": "06_Software_y_Automatizacion",
+      "Ruta_Destino_Drive": "06_Software_y_Automatizacion/03_Desarrollo_y_Productos_Tech/04_Releases_y_Backups",
+      "Archivos_a_Modificar": "deploy.yml; design_tokens.json",
+      "Tipo_Ejecucion": "Máquina IA",
+      "Stakeholder_ID": "STK-01 (CTO / Líder Técnico)",
+      "Responsable": "Enterprise-OS Agent",
+      "Ejecutor_ID": "IA-CHIEF-STAFF",
+      "Revisor_QA_ID": "EMP-DEV-01",
+      "Entregar_A_ID": "EMP-DIR-01",
+      "Accion_IA_Post_Entrega": "Solicitar aprobación HITL para despliegue de producción en rama main.",
+      "Fecha_Inicio": "2026-12-16",
+      "Fecha_Vencimiento": "2026-12-26",
+      "Avance_%": 90,
+      "Estado": "En Revisión QA",
+      "Notas_y_Dependencias": "Despliegue automático en staging y aprobación humana en main."
+    },
+    {
+      "ID_Item": "ACT-01-01",
+      "Tipo_Nivel": "Actividad",
+      "Nombre_Iniciativa": "Auditoría de accesos 2FA, GitHub Org (dev@) y Cloudflare (infra@)",
+      "Dominio_Principal": "09_Cloud_Hosting_y_Seguridad",
+      "Ruta_Destino_Drive": "09_Cloud_Hosting_y_Seguridad/01_Cumplimiento_2FA_RBAC",
+      "Archivos_a_Modificar": "correos_funcionales.json; DEV_SOP_Seguridad.md",
+      "Tipo_Ejecucion": "Humano",
+      "Stakeholder_ID": "STK-02 (Seguridad e Infraestructura)",
+      "Responsable": "Líder de Infraestructura",
+      "Ejecutor_ID": "EMP-INFRA-01",
+      "Revisor_QA_ID": "IA-CHIEF-STAFF",
+      "Entregar_A_ID": "EMP-DEV-01",
+      "Accion_IA_Post_Entrega": "Validar 2FA en todas las CuentaAcceso y cero correos personales.",
+      "Fecha_Inicio": "2026-12-16",
+      "Fecha_Vencimiento": "2026-12-22",
+      "Avance_%": 100,
+      "Estado": "Completado",
+      "Notas_y_Dependencias": "Ningún recurso cloud vinculado a correos personales."
+    },
+    {
+      "ID_Item": "TAR-01-01-A",
+      "Tipo_Nivel": "Tarea",
+      "Nombre_Iniciativa": "Validar métricas MRR, Churn Rate y presupuesto de consumo de APIs",
+      "Dominio_Principal": "07_Operacion_Comercial_y_KPIs",
+      "Ruta_Destino_Drive": "07_Operacion_Comercial_y_KPIs/01_Tableros_e_Indicadores",
+      "Archivos_a_Modificar": "FIN_REP_UnitEconomics.csv",
+      "Tipo_Ejecucion": "Máquina IA",
+      "Stakeholder_ID": "STK-03 (Dirección Financiera)",
+      "Responsable": "Enterprise-OS Agent",
+      "Ejecutor_ID": "IA-CHIEF-STAFF",
+      "Revisor_QA_ID": "EMP-FIN-01",
+      "Entregar_A_ID": "EMP-DIR-01",
+      "Accion_IA_Post_Entrega": "Detectar SaaS sprawl >30d y actualizar tablero de runway.",
+      "Fecha_Inicio": "2026-12-17",
+      "Fecha_Vencimiento": "2026-12-24",
+      "Avance_%": 85,
+      "Estado": "En Progreso",
+      "Notas_y_Dependencias": "Alerta automática si CAC/LTV o gasto cloud supera umbral."
+    }
+  ]
+}

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enterprise-OS v2.1 | Tablero Directivo IA Multisectorial</title>
+  <meta
+    name="description"
+    content="Tablero Directivo Web Enterprise-OS v2.1: 6 pilares KPI, Contabilidad y Runway 30/60/90d, cadena de relevos Humano vs Máquina IA, WhatsApp 3 capas y control de cambios CHG."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-block">
+        <p class="eyebrow">Enterprise-OS Agent v2.1 · Gobernanza Multisectorial</p>
+        <h1 id="company-title">[Nombre_Empresa]</h1>
+        <p class="subtitle">
+          Blueprint activo: <strong id="active-blueprint-label">Servicios y Consultoría</strong>
+          · Código CIIU: <span id="active-ciiu" class="mono">7020, 6920</span>
+        </p>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="control-group">
+          <label for="sector-selector">Cambiar Nicho / Blueprint</label>
+          <select id="sector-selector" aria-label="Seleccionar nicho empresarial">
+            <option value="servicios">01 · Servicios y Consultoría</option>
+            <option value="comercio">02 · Comercio y E-commerce</option>
+            <option value="manufactura_agro">03 · Manufactura y Agroindustria</option>
+            <option value="tecnologia_saas">04 · Tecnología y SaaS</option>
+            <option value="salud_educacion">05 · Salud y Educación</option>
+          </select>
+        </div>
+
+        <div class="health-score-box" aria-live="polite">
+          <span class="health-label">Salud Operativa Global</span>
+          <strong id="global-health-score" class="health-value">--%</strong>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <!-- Barra de Correos Funcionales -->
+    <section class="panel compact-panel" aria-labelledby="emails-heading">
+      <div class="panel-header">
+        <div>
+          <h2 id="emails-heading">Mapa Espejo de Correos Funcionales</h2>
+          <p class="panel-desc">Propiedad corporativa centralizada sin cuentas personales (admin@, infra@, dev@, facturacion@, soporte@)</p>
+        </div>
+        <div class="email-controls">
+          <input
+            type="email"
+            id="primary-email-input"
+            value="contacto@[Dominio]"
+            aria-label="Correo principal de la empresa"
+            placeholder="contacto@empresa.co o base@gmail.com"
+          />
+          <label class="checkbox-inline">
+            <input type="checkbox" id="force-alias-toggle" />
+            <span>Simular fase inicial (alias +)</span>
+          </label>
+          <button type="button" id="apply-email-btn" class="btn btn-primary">Actualizar Mapa</button>
+        </div>
+      </div>
+      <div id="email-mirror-grid" class="email-grid"></div>
+    </section>
+
+    <!-- Sección 1: 6 Pilares de KPIs con Semáforos -->
+    <section class="section-block" aria-labelledby="kpi-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="kpi-heading">6 Pilares de KPIs Directivos</h2>
+          <p class="panel-desc">Evaluación continua con umbrales Verde / Ámbar / Rojo desde business_rules.yaml</p>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Filtrar KPIs por estado">
+          <button type="button" class="filter-btn is-active" data-kpi-filter="ALL">Todos (6)</button>
+          <button type="button" class="filter-btn" data-kpi-filter="VERDE">Verde</button>
+          <button type="button" class="filter-btn" data-kpi-filter="AMBAR">Ámbar</button>
+          <button type="button" class="filter-btn" data-kpi-filter="ROJO">Rojo</button>
+        </div>
+      </div>
+      <div id="kpi-grid" class="kpi-grid"></div>
+    </section>
+
+    <!-- Sección 2: Módulo Contable, Liquidez 30/60/90d y Runway -->
+    <section class="panel" aria-labelledby="accounting-heading">
+      <div class="panel-header">
+        <div>
+          <h2 id="accounting-heading">Contabilidad, Caja Disponible y Runway (30 / 60 / 90 días)</h2>
+          <p class="panel-desc">Registro obligatorio &lt;24h y regla invariante: ningún movimiento pasa a Conciliado sin documento_soporte_id</p>
+        </div>
+        <span class="mono tag-pill">Registro_Contable_Ingresos_Salidas</span>
+      </div>
+
+      <div id="accounting-summary-grid" class="accounting-summary-grid"></div>
+      <div id="accounting-alerts" class="alerts-stack"></div>
+      <div id="liquidity-projection-grid" class="projection-grid"></div>
+
+      <form id="accounting-form" class="chg-form">
+        <div class="form-field">
+          <label for="mov-tipo">Tipo</label>
+          <select id="mov-tipo" required>
+            <option value="Ingreso">Ingreso</option>
+            <option value="Salida">Salida</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="mov-categoria">Categoría</label>
+          <select id="mov-categoria" required>
+            <option value="Operativo">Operativo</option>
+            <option value="Nómina">Nómina</option>
+            <option value="Impuestos">Impuestos</option>
+            <option value="SaaS_Tech">SaaS_Tech</option>
+            <option value="Proveedores">Proveedores</option>
+            <option value="Capital">Capital</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="mov-monto">Monto (USD)</label>
+          <input type="number" id="mov-monto" min="1" step="0.01" placeholder="1500" required />
+        </div>
+        <div class="form-field">
+          <label for="mov-tercero">Tercero (Cliente / Proveedor)</label>
+          <input type="text" id="mov-tercero" placeholder="[Cliente_C]" required />
+        </div>
+        <div class="form-field">
+          <label for="mov-soporte">Documento Soporte ID (opcional)</label>
+          <input type="text" id="mov-soporte" placeholder="FIN_FAC_004_2026-12-17_v1.pdf" />
+        </div>
+        <div class="form-field form-submit">
+          <button type="submit" class="btn btn-primary">Registrar Movimiento</button>
+        </div>
+      </form>
+
+      <div id="accounting-feedback" class="feedback-banner" hidden></div>
+
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Fecha</th>
+              <th>Tipo / Categoría</th>
+              <th>Tercero</th>
+              <th>Monto</th>
+              <th>Documento Soporte</th>
+              <th>Conciliación</th>
+            </tr>
+          </thead>
+          <tbody id="accounting-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Sección 3: Radar de Sustentabilidad y Sostenibilidad ESG -->
+    <section class="split-grid" aria-labelledby="radar-heading">
+      <article class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 id="radar-heading">Radar de Sustentabilidad y Sostenibilidad (ESG)</h2>
+            <p class="panel-desc">Desempeño en 8 vectores de continuidad frente al umbral mínimo (75%)</p>
+          </div>
+          <span class="mono tag-pill">8 Vectores</span>
+        </div>
+        <div class="radar-wrapper">
+          <svg
+            id="sustainability-radar-svg"
+            viewBox="0 0 420 340"
+            role="img"
+            aria-label="Gráfico radar de sustentabilidad y sostenibilidad ESG"
+          ></svg>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Alertas de Riesgo y Criterios ESG Sectoriales</h2>
+            <p class="panel-desc">Reglas activas: Concentración &gt;35%, Runway &lt;3m, Cartera &gt;30/60d, CCB 60/90d</p>
+          </div>
+        </div>
+        <div id="risk-alerts-list" class="alerts-stack"></div>
+        <div class="divider"></div>
+        <h3 class="subheading">Criterios ESG del Nicho</h3>
+        <ul id="esg-checklist" class="esg-list"></ul>
+      </article>
+    </section>
+
+    <!-- Sección 4: Cadena de Relevos Humano <-> Máquina IA + WhatsApp 3 Capas -->
+    <section class="panel" aria-labelledby="tasks-heading">
+      <div class="panel-header">
+        <div>
+          <h2 id="tasks-heading">Cadena de Relevos Humano ↔ Máquina IA y WhatsApp 3 Capas</h2>
+          <p class="panel-desc">Flujo Kanban: Ejecutor → Revisor_QA → Entregar_A + Accion_IA_Post_Entrega (sincronizado con Sheets y Notion)</p>
+        </div>
+        <div class="task-controls">
+          <div id="execution-split-summary" class="split-summary"></div>
+          <div class="filter-bar" role="group" aria-label="Filtrar tareas por estado Kanban">
+            <button type="button" class="filter-btn is-active" data-task-filter="ALL">Todas</button>
+            <button type="button" class="filter-btn" data-task-filter="Pendiente">Pendiente</button>
+            <button type="button" class="filter-btn" data-task-filter="En Progreso">En Progreso</button>
+            <button type="button" class="filter-btn" data-task-filter="En Revisión QA">En Revisión QA</button>
+            <button type="button" class="filter-btn" data-task-filter="Devuelto">Devuelto</button>
+            <button type="button" class="filter-btn" data-task-filter="Completado">Completado</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID / Nivel</th>
+              <th>Iniciativa y Acción IA Post-Entrega</th>
+              <th>Cadena de Relevo (Ejecutor → QA → Entregar A)</th>
+              <th>Ejecución</th>
+              <th>Avance</th>
+              <th>Estado / Relevo</th>
+            </tr>
+          </thead>
+          <tbody id="tasks-table-body"></tbody>
+        </table>
+      </div>
+
+      <div class="divider"></div>
+      <h3 class="subheading">Arquitectura WhatsApp en 3 Capas Aisladas y Bitácora de Relevos</h3>
+      <div id="whatsapp-layers-grid" class="wa-layers-grid"></div>
+      <div id="handoff-log-list" class="handoff-log"></div>
+    </section>
+
+    <!-- Sección 5: Registro de Tickets CHG (Human-in-the-Loop) -->
+    <section class="panel" aria-labelledby="chg-heading">
+      <div class="panel-header">
+        <div>
+          <h2 id="chg-heading">Control de Cambios y Versionado (Tickets CHG)</h2>
+          <p class="panel-desc">Matriz Human-in-the-Loop, respaldo previo _v[N] y Promover_a_Plantilla</p>
+        </div>
+      </div>
+
+      <form id="chg-form" class="chg-form">
+        <div class="form-field">
+          <label for="chg-tipo">Tipo de Cambio</label>
+          <select id="chg-tipo" required>
+            <option value="Redes">Redes (Bajo Impacto)</option>
+            <option value="Proyecto">Proyecto (Bajo Impacto)</option>
+            <option value="Regla">Regla (Alto Impacto — HITL)</option>
+            <option value="Estilo/Marca">Estilo/Marca (Alto Impacto — HITL)</option>
+            <option value="Accesos/Usuarios">Accesos/Usuarios (Alto Impacto — HITL)</option>
+            <option value="Web">Web</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="chg-solicitante">Solicitante</label>
+          <input type="text" id="chg-solicitante" value="Dirección General" required />
+        </div>
+        <div class="form-field">
+          <label for="chg-antes">Antes</label>
+          <input type="text" id="chg-antes" placeholder="Estado previo..." required />
+        </div>
+        <div class="form-field">
+          <label for="chg-despues">Después</label>
+          <input type="text" id="chg-despues" placeholder="Cambio solicitado..." required />
+        </div>
+        <div class="form-field">
+          <label for="chg-archivos">Archivo / Sistema</label>
+          <input type="text" id="chg-archivos" value="config/design_tokens.json" required />
+        </div>
+        <div class="form-field form-submit">
+          <button type="submit" class="btn btn-primary">Registrar Ticket CHG</button>
+        </div>
+      </form>
+
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>CHG_ID</th>
+              <th>Tipo</th>
+              <th>Impacto</th>
+              <th>Cambio (Antes → Después)</th>
+              <th>Respaldo Historial</th>
+              <th>Estado / Acción HITL</th>
+              <th>Promover a Plantilla</th>
+            </tr>
+          </thead>
+          <tbody id="chg-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Enterprise-OS Agent v2.1</strong> · Arquitectura Desacoplada &amp; Multisectorial ·
+        Tokens CSS sincronizados desde <code class="mono">config/design_tokens.json</code>
+      </div>
+      <div id="token-swatch-bar" class="swatch-bar" aria-label="Muestra de tokens visuales activos"></div>
+    </div>
+  </footer>
+
+  <script src="js/dashboard.js" defer></script>
+</body>
+</html>

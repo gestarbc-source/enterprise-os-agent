@@ -1,0 +1,33 @@
+# Entorno y secretos (NUNCA versionar credenciales reales)
+.env
+.env.*
+!.env.example
+*credentials*.json
+*service_account*.json
+*client_secret*.json
+token.json
+*.pem
+*.key
+
+# Entornos virtuales y artefactos Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Datos de ejecución local, instancias y respaldos de usuario
+instances/
+backups/
+data/runtime/
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo

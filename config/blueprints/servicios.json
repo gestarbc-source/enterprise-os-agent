@@ -1,0 +1,237 @@
+{
+  "nicho_id": "servicios",
+  "nombre_nicho": "Servicios y Consultoría",
+  "carpeta_blueprint": "01_Servicios_y_Consultoria",
+  "codigos_ciiu_referencia": ["7020", "6920", "7490", "6202"],
+  "subcarpetas_adicionales": [
+    "08_Proyectos_y_ANS",
+    "08_Proyectos_y_ANS/01_Propuestas_Comerciales",
+    "08_Proyectos_y_ANS/02_Contratos_Marco_y_SLA",
+    "08_Proyectos_y_ANS/03_Actas_de_Entrega",
+    "09_SG_SST_y_Calidad"
+  ],
+  "documentos_requeridos": [
+    {"codigo_area": "LEG", "tipo_doc": "CCB", "descripcion": "CertificadoExistenciaRepresentacion", "vigencia_dias": 90},
+    {"codigo_area": "FIN", "tipo_doc": "RUT", "descripcion": "RegistroUnicoTributario", "vigencia_dias": 365},
+    {"codigo_area": "FIN", "tipo_doc": "CER", "descripcion": "CertificacionBancaria_[Entidad_Bancaria]", "vigencia_dias": 60},
+    {"codigo_area": "LEG", "tipo_doc": "CON", "descripcion": "ContratoMarcoPrestacionServicios", "vigencia_dias": 365},
+    {"codigo_area": "THU", "tipo_doc": "POL", "descripcion": "Programa_SG_SST_y_HabeasData", "vigencia_dias": 365},
+    {"codigo_area": "MKT", "tipo_doc": "MAN", "descripcion": "ManualIdentidadVisual_y_Tokens", "vigencia_dias": null}
+  ],
+  "kpis_especificos": [
+    {
+      "dimension": "Identidad & Marca",
+      "codigo": "KPI-ID-01",
+      "nombre": "Activos Digitales, Web y Correos Funcionales",
+      "actual": 80.0,
+      "meta": 90.0,
+      "unidad": "%",
+      "inverso": false,
+      "metrica_sectorial": "Portafolio B2B y kit corporativo"
+    },
+    {
+      "dimension": "Legal & Cumplimiento",
+      "codigo": "KPI-LEG-01",
+      "nombre": "Formalización CCB, RUT y Contratos ANS",
+      "actual": 85.0,
+      "meta": 100.0,
+      "unidad": "%",
+      "inverso": false,
+      "metrica_sectorial": "Cruce CCB↔RUT↔Banca y SLA activos"
+    },
+    {
+      "dimension": "Financiero & Runway",
+      "codigo": "KPI-FIN-01",
+      "nombre": "Runway de Caja Disponible",
+      "actual": 5.2,
+      "meta": 6.0,
+      "unidad": "meses",
+      "inverso": false,
+      "metrica_sectorial": "Margen por proyecto: 34% | Horas facturables: 76%"
+    },
+    {
+      "dimension": "Sostenibilidad ESG",
+      "codigo": "KPI-ESG-01",
+      "nombre": "Cero Papel, Habeas Data y SG-SST",
+      "actual": 88.0,
+      "meta": 85.0,
+      "unidad": "%",
+      "inverso": false,
+      "metrica_sectorial": "Firma electrónica 100% y SG-SST al día"
+    },
+    {
+      "dimension": "Inventario & Activos",
+      "codigo": "KPI-INV-01",
+      "nombre": "Disponibilidad de Licencias y Capacidad Consultora",
+      "actual": 96.0,
+      "meta": 95.0,
+      "unidad": "%",
+      "inverso": false,
+      "metrica_sectorial": "Tasa de retención de clientes: 92%"
+    },
+    {
+      "dimension": "Costos & SaaS",
+      "codigo": "KPI-CST-01",
+      "nombre": "Desviación Presupuestal y Control SaaS",
+      "actual": 3.8,
+      "meta": 5.0,
+      "unidad": "%",
+      "inverso": true,
+      "metrica_sectorial": "Auditoría mensual de herramientas sin uso >30d"
+    }
+  ],
+  "reglas_sostenibilidad_esg": [
+    "Protocolo Cero Papel y firma electrónica legal en propuestas y actas",
+    "Cumplimiento obligatorio 100% SG-SST y balance de cargas del equipo",
+    "Política de Habeas Data y confidencialidad en expedientes de clientes",
+    "Disposición certificada de RAEE en equipos de cómputo"
+  ],
+  "radar_metricas_base": {
+    "diversificacion_clientes": 72,
+    "runway_liquidez": 82,
+    "salud_cartera": 88,
+    "continuidad_sops": 85,
+    "eficiencia_saas": 90,
+    "cero_papel_digital": 94,
+    "bienestar_sgsst": 86,
+    "etica_datos_ia": 92
+  },
+  "contabilidad_base": {
+    "saldo_inicial_caja": 12000.0,
+    "cuentas_por_cobrar_30d": 6500.0,
+    "cuentas_por_cobrar_60d": 2200.0,
+    "cuentas_por_cobrar_90d": 0.0,
+    "movimientos_iniciales": [
+      {
+        "id_movimiento": "MOV-202612-001",
+        "fecha": "2026-12-05",
+        "tipo": "Ingreso",
+        "categoria": "Operativo",
+        "monto": 9500.0,
+        "tercero": "[Cliente_A_Consultoria]",
+        "proyecto_id": "PRJ-01",
+        "documento_soporte_id": "FIN_FAC_Factura001_2026-12-05_v1.pdf",
+        "estado_conciliacion": "Conciliado",
+        "notas": "Anticipo contrato marco de asesoría."
+      },
+      {
+        "id_movimiento": "MOV-202612-002",
+        "fecha": "2026-12-08",
+        "tipo": "Ingreso",
+        "categoria": "Operativo",
+        "monto": 6800.0,
+        "tercero": "[Cliente_B_Servicios]",
+        "proyecto_id": "PRJ-01",
+        "documento_soporte_id": "FIN_FAC_Factura002_2026-12-08_v1.pdf",
+        "estado_conciliacion": "Conciliado",
+        "notas": "Hito de diagnóstico organizacional."
+      },
+      {
+        "id_movimiento": "MOV-202612-003",
+        "fecha": "2026-12-10",
+        "tipo": "Salida",
+        "categoria": "Nómina",
+        "monto": 3200.0,
+        "tercero": "[Equipo_Consultor]",
+        "proyecto_id": "PRJ-01",
+        "documento_soporte_id": "THU_FAC_NominaDic_2026-12-10_v1.pdf",
+        "estado_conciliacion": "Conciliado",
+        "notas": "Honorarios y seguridad social equipo."
+      },
+      {
+        "id_movimiento": "MOV-202612-004",
+        "fecha": "2026-12-14",
+        "tipo": "Salida",
+        "categoria": "SaaS_Tech",
+        "monto": 450.0,
+        "tercero": "[Proveedor_Cloud_SaaS]",
+        "proyecto_id": "PRJ-01",
+        "documento_soporte_id": "",
+        "estado_conciliacion": "Pendiente",
+        "notas": "Pendiente adjuntar factura SaaS para conciliar."
+      }
+    ]
+  },
+  "backlog_onboarding": [
+    {
+      "ID_Item": "PRJ-01",
+      "Tipo_Nivel": "Proyecto",
+      "Nombre_Iniciativa": "Puesta en Marcha y Gobernanza Enterprise-OS — [Nombre_Empresa]",
+      "Dominio_Principal": "07_Operacion_Comercial_y_KPIs",
+      "Ruta_Destino_Drive": "07_Operacion_Comercial_y_KPIs/03_Proyectos_Activos/PRJ-01_Gobernanza",
+      "Archivos_a_Modificar": "Ficha_Maestra; Registro_Proyectos_y_Tareas",
+      "Tipo_Ejecucion": "Humano",
+      "Stakeholder_ID": "STK-01 (Dirección General)",
+      "Responsable": "Dirección General",
+      "Ejecutor_ID": "EMP-DIR-01",
+      "Revisor_QA_ID": "IA-CHIEF-STAFF",
+      "Entregar_A_ID": "EMP-FIN-01",
+      "Accion_IA_Post_Entrega": "Verificar consistencia global de Ficha Maestra y habilitar apertura bancaria.",
+      "Fecha_Inicio": "2026-12-16",
+      "Fecha_Vencimiento": "2027-01-31",
+      "Avance_%": 40,
+      "Estado": "En Progreso",
+      "Notas_y_Dependencias": "Proyecto base de formalización legal, bancaria y operativa."
+    },
+    {
+      "ID_Item": "ACT-01-01",
+      "Tipo_Nivel": "Actividad",
+      "Nombre_Iniciativa": "Cierre de brechas CCB, RUT y Vinculación [Entidad_Bancaria]",
+      "Dominio_Principal": "03_Banca_y_Finanzas",
+      "Ruta_Destino_Drive": "03_Banca_y_Finanzas/01_Vinculacion_Bancaria",
+      "Archivos_a_Modificar": "CCB; RUT; Certificacion_Bancaria",
+      "Tipo_Ejecucion": "Humano",
+      "Stakeholder_ID": "STK-02 (Representación Legal)",
+      "Responsable": "Representante Legal",
+      "Ejecutor_ID": "EMP-LEG-01",
+      "Revisor_QA_ID": "IA-CHIEF-STAFF",
+      "Entregar_A_ID": "EMP-DIR-01",
+      "Accion_IA_Post_Entrega": "Ejecutar cruce CCB↔RUT↔Banca carácter por carácter y actualizar KPI Legal.",
+      "Fecha_Inicio": "2026-12-16",
+      "Fecha_Vencimiento": "2026-12-30",
+      "Avance_%": 75,
+      "Estado": "En Revisión QA",
+      "Notas_y_Dependencias": "Requiere coincidencia exacta carácter por carácter CCB↔RUT↔Banca."
+    },
+    {
+      "ID_Item": "TAR-01-01-A",
+      "Tipo_Nivel": "Tarea",
+      "Nombre_Iniciativa": "Generar mapa espejo de correos y sincronizar design_tokens.json a CSS",
+      "Dominio_Principal": "05_Activos_Digitales_y_Marca",
+      "Ruta_Destino_Drive": "05_Activos_Digitales_y_Marca/01_Logos_e_Identidad_Visual",
+      "Archivos_a_Modificar": "config/design_tokens.json; web/css/tokens.css",
+      "Tipo_Ejecucion": "Máquina IA",
+      "Stakeholder_ID": "STK-01 (Dirección General)",
+      "Responsable": "Enterprise-OS Agent",
+      "Ejecutor_ID": "IA-CHIEF-STAFF",
+      "Revisor_QA_ID": "EMP-DIR-01",
+      "Entregar_A_ID": "EMP-DEV-01",
+      "Accion_IA_Post_Entrega": "Desplegar tokens validados en staging y notificar en Capa 1 Relevos_IA_y_Tareas.",
+      "Fecha_Inicio": "2026-12-16",
+      "Fecha_Vencimiento": "2026-12-20",
+      "Avance_%": 100,
+      "Estado": "Completado",
+      "Notas_y_Dependencias": "Ejecutado tras validar correo principal corporativo."
+    },
+    {
+      "ID_Item": "TAR-01-02-B",
+      "Tipo_Nivel": "Tarea",
+      "Nombre_Iniciativa": "Configurar plantillas de contratos ANS/SLA y alertas CCB 60/90 días",
+      "Dominio_Principal": "08_Proyectos_y_ANS",
+      "Ruta_Destino_Drive": "08_Proyectos_y_ANS/02_Contratos_Marco_y_SLA",
+      "Archivos_a_Modificar": "LEG_CON_ContratoMarco_v1.docx; business_rules.yaml",
+      "Tipo_Ejecucion": "Máquina IA",
+      "Stakeholder_ID": "STK-03 (Líder Jurídico)",
+      "Responsable": "Enterprise-OS Agent",
+      "Ejecutor_ID": "IA-CHIEF-STAFF",
+      "Revisor_QA_ID": "EMP-LEG-01",
+      "Entregar_A_ID": "EMP-OPS-01",
+      "Accion_IA_Post_Entrega": "Habilitar portafolio comercial y registrar vencimientos en Calendario Maestro Notion.",
+      "Fecha_Inicio": "2026-12-17",
+      "Fecha_Vencimiento": "2026-12-28",
+      "Avance_%": 45,
+      "Estado": "Pendiente",
+      "Notas_y_Dependencias": "Requiere revisión jurídica humana antes de firma con cliente."
+    }
+  ]
+}

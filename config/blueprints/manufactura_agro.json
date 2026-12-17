@@ -1,0 +1,205 @@
+{
+  "nicho_id": "manufactura_agro",
+  "nombre_nicho": "Manufactura y Agroindustria",
+  "carpeta_blueprint": "03_Manufactura_y_Agro",
+  "codigos_ciiu_referencia": ["1089", "0113", "2599", "2229"],
+  "subcarpetas_adicionales": [
+    "08_Ingenieria_BOM_y_Planta",
+    "08_Ingenieria_BOM_y_Planta/01_Listas_Materiales_BOM",
+    "08_Ingenieria_BOM_y_Planta/02_Control_Calidad_y_Lotes",
+    "09_Sostenibilidad_y_Residuos",
+    "09_Sostenibilidad_y_Residuos/01_Licencias_Ambientales",
+    "09_Sostenibilidad_y_Residuos/02_Huella_Hidrica_y_Energetica"
+  ],
+  "documentos_requeridos": [
+    {"codigo_area": "LEG", "tipo_doc": "CCB", "descripcion": "CertificadoExistenciaRepresentacion", "vigencia_dias": 90},
+    {"codigo_area": "LEG", "tipo_doc": "CER", "descripcion": "LicenciaAmbiental_y_PermisoVertimientos", "vigencia_dias": 365},
+    {"codigo_area": "OPS", "tipo_doc": "SOP", "descripcion": "ListaMateriales_BOM_y_TrazabilidadLotes", "vigencia_dias": 180},
+    {"codigo_area": "THU", "tipo_doc": "POL", "descripcion": "SeguridadIndustrial_SG_SST_Planta", "vigencia_dias": 365},
+    {"codigo_area": "FIN", "tipo_doc": "REP", "descripcion": "CosteoUnitario_y_Desperdicio", "vigencia_dias": 30}
+  ],
+  "kpis_especificos": [
+    {
+      "dimension": "Identidad & Marca",
+      "codigo": "KPI-ID-01",
+      "nombre": "Etiquetado Técnico, Trazabilidad y Marca B2B",
+      "actual": 85.0,
+      "meta": 90.0,
+      "unidad": "%",
+      "inverso": false,
+      "metrica_sectorial": "Fichas técnicas y códigos de lote estandarizados"
+    },
+    {
+      "dimension": "Legal & Cumplimiento",
+      "codigo": "KPI-LEG-01",
+      "nombre": "Licencias Ambientales, Sanitarias y CCB",
+      "actual": 95.0,
+      "meta": 100.0,
+      "unidad": "%",
+      "inverso": false,
+      "metrica_sectorial": "Permisos ambientales e INVIMA/ICA vigentes"
+    },
+    {
+      "dimension": "Financiero & Runway",
+      "codigo": "KPI-FIN-01",
+      "nombre": "Runway Operativo y Flujo de Planta",
+      "actual": 5.8,
+      "meta": 6.0,
+      "unidad": "meses",
+      "inverso": false,
+      "metrica_sectorial": "Costo unitario de producción vs estándar"
+    },
+    {
+      "dimension": "Sostenibilidad ESG",
+      "codigo": "KPI-ESG-01",
+      "nombre": "Huella Hídrica, Energética y Gestión de Residuos",
+      "actual": 86.0,
+      "meta": 85.0,
+      "unidad": "%",
+      "inverso": false,
+      "metrica_sectorial": "OEE: 79% | Desperdicio de lote: 2.1%"
+    },
+    {
+      "dimension": "Inventario & Activos",
+      "codigo": "KPI-INV-01",
+      "nombre": "Disponibilidad de Materias Primas (BOM)",
+      "actual": 91.0,
+      "meta": 95.0,
+      "unidad": "%",
+      "inverso": false,
+      "metrica_sectorial": "Trazabilidad 100% de insumos críticos"
+    },
+    {
+      "dimension": "Costos & SaaS",
+      "codigo": "KPI-CST-01",
+      "nombre": "Desviación de Costo Unitario y Energía",
+      "actual": 4.4,
+      "meta": 5.0,
+      "unidad": "%",
+      "inverso": true,
+      "metrica_sectorial": "Control de merma y mantenimiento preventivo"
+    }
+  ],
+  "reglas_sostenibilidad_esg": [
+    "Trazabilidad documental de origen de materias primas y lotes",
+    "Medición mensual de huella hídrica, consumo eléctrico y combustibles",
+    "Gestión certificada de residuos industriales, peligrosos u orgánicos",
+    "Cumplimiento estricto de seguridad industrial y SG-SST en planta o campo"
+  ],
+  "radar_metricas_base": {
+    "diversificacion_clientes": 76,
+    "runway_liquidez": 88,
+    "salud_cartera": 82,
+    "continuidad_sops": 91,
+    "eficiencia_saas": 84,
+    "cero_papel_digital": 72,
+    "bienestar_sgsst": 93,
+    "etica_datos_ia": 85
+  },
+  "contabilidad_base": {
+    "saldo_inicial_caja": 32000.0,
+    "cuentas_por_cobrar_30d": 11500.0,
+    "cuentas_por_cobrar_60d": 3500.0,
+    "cuentas_por_cobrar_90d": 0.0,
+    "movimientos_iniciales": [
+      {
+        "id_movimiento": "MOV-202612-001",
+        "fecha": "2026-12-04",
+        "tipo": "Ingreso",
+        "categoria": "Operativo",
+        "monto": 22000.0,
+        "tercero": "[Comprador_Mayorista_A]",
+        "proyecto_id": "PRJ-01",
+        "documento_soporte_id": "FIN_FAC_DespachoLote01_2026-12-04_v1.pdf",
+        "estado_conciliacion": "Conciliado",
+        "notas": "Entrega de lote industrial con trazabilidad."
+      },
+      {
+        "id_movimiento": "MOV-202612-002",
+        "fecha": "2026-12-09",
+        "tipo": "Salida",
+        "categoria": "Proveedores",
+        "monto": 7400.0,
+        "tercero": "[Proveedor_MateriaPrima]",
+        "proyecto_id": "PRJ-01",
+        "documento_soporte_id": "FIN_FAC_InsumosBOM_2026-12-09_v1.pdf",
+        "estado_conciliacion": "Conciliado",
+        "notas": "Compra de materia prima certificada."
+      },
+      {
+        "id_movimiento": "MOV-202612-003",
+        "fecha": "2026-12-13",
+        "tipo": "Salida",
+        "categoria": "Nómina",
+        "monto": 2100.0,
+        "tercero": "[Operarios_Planta]",
+        "proyecto_id": "PRJ-01",
+        "documento_soporte_id": "THU_FAC_PlanillaPlanta_2026-12-13_v1.pdf",
+        "estado_conciliacion": "Conciliado",
+        "notas": "Nómina operativa y SG-SST."
+      }
+    ]
+  },
+  "backlog_onboarding": [
+    {
+      "ID_Item": "PRJ-01",
+      "Tipo_Nivel": "Proyecto",
+      "Nombre_Iniciativa": "Trazabilidad Industrial, BOM y Sostenibilidad — [Nombre_Empresa]",
+      "Dominio_Principal": "08_Ingenieria_BOM_y_Planta",
+      "Ruta_Destino_Drive": "08_Ingenieria_BOM_y_Planta/01_Listas_Materiales_BOM",
+      "Archivos_a_Modificar": "BOM_Maestro; Licencias_Ambientales",
+      "Tipo_Ejecucion": "Humano",
+      "Stakeholder_ID": "STK-01 (Dirección de Planta)",
+      "Responsable": "Gerente de Operaciones",
+      "Ejecutor_ID": "EMP-OPS-01",
+      "Revisor_QA_ID": "IA-CHIEF-STAFF",
+      "Entregar_A_ID": "EMP-CAL-01",
+      "Accion_IA_Post_Entrega": "Validar recetas BOM, lotes mínimos y disparar monitoreo ambiental.",
+      "Fecha_Inicio": "2026-12-16",
+      "Fecha_Vencimiento": "2027-02-10",
+      "Avance_%": 45,
+      "Estado": "En Progreso",
+      "Notas_y_Dependencias": "Estandariza recetas BOM y seguimiento de desperdicio."
+    },
+    {
+      "ID_Item": "ACT-01-01",
+      "Tipo_Nivel": "Actividad",
+      "Nombre_Iniciativa": "Automatizar cálculo de OEE, costo unitario y alerta de desperdicio",
+      "Dominio_Principal": "07_Operacion_Comercial_y_KPIs",
+      "Ruta_Destino_Drive": "07_Operacion_Comercial_y_KPIs/01_Tableros_e_Indicadores",
+      "Archivos_a_Modificar": "Dashboard_KPIs; Reporte_Consumo_Hidrico",
+      "Tipo_Ejecucion": "Máquina IA",
+      "Stakeholder_ID": "STK-05 (Calidad y Ambiental)",
+      "Responsable": "Enterprise-OS Agent",
+      "Ejecutor_ID": "IA-CHIEF-STAFF",
+      "Revisor_QA_ID": "EMP-CAL-01",
+      "Entregar_A_ID": "EMP-DIR-01",
+      "Accion_IA_Post_Entrega": "Publicar resumen OEE y huella hídrica en Capa 1 Avisos_y_KPIs.",
+      "Fecha_Inicio": "2026-12-17",
+      "Fecha_Vencimiento": "2026-12-29",
+      "Avance_%": 80,
+      "Estado": "En Revisión QA",
+      "Notas_y_Dependencias": "Sincroniza lecturas de consumo energético e hídrico."
+    },
+    {
+      "ID_Item": "TAR-01-01-A",
+      "Tipo_Nivel": "Tarea",
+      "Nombre_Iniciativa": "Inspección de puntos críticos SG-SST y plan de proveedores Plan B",
+      "Dominio_Principal": "04_Talento_Humano_y_Empleados",
+      "Ruta_Destino_Drive": "04_Talento_Humano_y_Empleados/02_SG_SST_y_Bienestar",
+      "Archivos_a_Modificar": "THU_SOP_MatrizRiesgosPlanta.pdf",
+      "Tipo_Ejecucion": "Humano",
+      "Stakeholder_ID": "STK-06 (Responsable SG-SST)",
+      "Responsable": "Coordinador HSE",
+      "Ejecutor_ID": "EMP-HSE-01",
+      "Revisor_QA_ID": "EMP-OPS-01",
+      "Entregar_A_ID": "IA-CHIEF-STAFF",
+      "Accion_IA_Post_Entrega": "Verificar existencia de proveedor Plan B en cada insumo crítico.",
+      "Fecha_Inicio": "2026-12-18",
+      "Fecha_Vencimiento": "2027-01-08",
+      "Avance_%": 50,
+      "Estado": "Pendiente",
+      "Notas_y_Dependencias": "Validar disponibilidad de proveedores alternos de materia prima."
+    }
+  ]
+}

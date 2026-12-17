@@ -1,0 +1,319 @@
+# ==============================================================================
+# Enterprise-OS Agent v2.1 — Reglas de Negocio, Contabilidad, Relevos y ESG
+# Plantilla Maestra Agnóstica (sin datos reales de clientes ni credenciales)
+# ==============================================================================
+
+meta:
+  version: "2.1.0"
+  empresa: "[Nombre_Empresa]"
+  dominio: "[Dominio]"
+  correo_principal: "[Correo_Principal]"
+  jurisdiccion: "[Jurisdiccion]"
+  ciiu: "[CIIU]"
+  moneda: "[Moneda]"
+  regla_aislamiento: "Prohibido almacenar credenciales, NITs reales o datos privados en la plantilla maestra."
+
+dominios_base:
+  - codigo: "00"
+    nombre: "00_Contexto_Corporativo"
+    subcarpetas:
+      - "01_Gobierno_y_Ficha_Maestra"
+      - "02_Asistente_Directivo_IA"
+      - "02_Asistente_Directivo_IA/Skills"
+      - "02_Asistente_Directivo_IA/99_Historial_Reglas"
+      - "03_Estrategia_y_Stakeholders"
+  - codigo: "01"
+    nombre: "01_Legal_y_Registro_Mercantil"
+    subcarpetas:
+      - "01_Registro_Mercantil_CCB"
+      - "02_Estatutos_y_Actas"
+      - "03_Contratos_y_Polizas"
+  - codigo: "02"
+    nombre: "02_Impuestos_y_Tributario"
+    subcarpetas:
+      - "01_Registro_Tributario_RUT"
+      - "02_Declaraciones_y_Calendario"
+  - codigo: "03"
+    nombre: "03_Banca_y_Finanzas"
+    subcarpetas:
+      - "01_Vinculacion_Bancaria"
+      - "02_Flujo_de_Caja_y_Runway"
+      - "03_Contabilidad_y_Estados"
+      - "04_Cartera_y_Facturacion"
+  - codigo: "04"
+    nombre: "04_Talento_Humano_y_Empleados"
+    subcarpetas:
+      - "01_Contratos_y_Seguridad_Social"
+      - "02_SG_SST_y_Bienestar"
+      - "03_Capacitacion_y_Offboarding"
+  - codigo: "05"
+    nombre: "05_Activos_Digitales_y_Marca"
+    subcarpetas:
+      - "01_Logos_e_Identidad_Visual"
+      - "02_Plantillas_Corporativas"
+      - "03_Canales_Web_y_Multimedia"
+      - "04_Portafolio_Comercial"
+      - "99_Historial_Marca"
+  - codigo: "06"
+    nombre: "06_Software_y_Automatizacion"
+    subcarpetas:
+      - "01_Arquitectura_y_Documentacion"
+      - "02_Licencias_y_Accesos"
+      - "03_Desarrollo_y_Productos_Tech/04_Releases_y_Backups"
+      - "04_Flujos_y_Automatizaciones"
+  - codigo: "07"
+    nombre: "07_Operacion_Comercial_y_KPIs"
+    subcarpetas:
+      - "01_Tableros_e_Indicadores"
+      - "02_Comites_y_Actas_Directivas"
+      - "03_Proyectos_Activos"
+      - "04_Clientes_y_CRM"
+
+gobernanza_documental:
+  single_source_of_truth:
+    habilitado: true
+    marcador_brecha: "[Pendiente / Brecha]"
+    prohibir_inferencias_no_documentadas: true
+  nomenclatura:
+    formato: "[Area]_[Tipo]_[Desc]_[YYYY-MM-DD]_v[N].[ext]"
+    regex: "^(DIR|LEG|FIN|THU|MKT|DEV|OPS)_(POL|ACT|CON|CER|RUT|CCB|FOR|MAN|SOP|REP|FAC)_[A-Za-z0-9-]+_\\d{4}-\\d{2}-\\d{2}_v\\d+(?:\\.\\d+)?\\.[a-z0-9]{2,5}$"
+    areas_autorizadas:
+      DIR: "Directivo y Gobierno"
+      LEG: "Legal y Registro Mercantil"
+      FIN: "Financiero, Tributario, Contable y Banca"
+      THU: "Talento Humano y SG-SST"
+      MKT: "Marca, Activos Digitales y Marketing"
+      DEV: "Software, Infraestructura y Automatización"
+      OPS: "Operación Comercial, CRM y KPIs"
+    tipos_autorizados:
+      - "POL"  # Política
+      - "ACT"  # Acta
+      - "CON"  # Contrato
+      - "CER"  # Certificado
+      - "RUT"  # Registro Tributario
+      - "CCB"  # Certificado Existencia / Registro Mercantil
+      - "FOR"  # Formulario
+      - "MAN"  # Manual
+      - "SOP"  # Procedimiento Operativo Estándar
+      - "REP"  # Reporte / Estado Financiero
+      - "FAC"  # Facturación / Documento Soporte Contable
+  alertas_vigencia:
+    ccb_expedicion_preventiva_dias: 60
+    ccb_expedicion_critica_dias: 90
+    renovacion_mercantil_preventiva_dias: 30
+    declaraciones_tributarias_preventiva_dias: 30
+    polizas_y_contratos_preventiva_dias: 45
+  cruce_obligatorio:
+    descripcion: "Validación carácter por carácter entre Registro Mercantil (CCB), Registro Tributario (RUT) y Certificación Bancaria."
+    fuentes:
+      - "CCB"
+      - "RUT"
+      - "Banca"
+    campos_criticos:
+      - "razon_social"
+      - "nit"
+      - "direccion"
+      - "telefono"
+      - "correo"
+      - "representante_legal"
+    bloqueo_si_discrepancia: true
+
+contabilidad:
+  registro_max_horas: 24
+  soporte_obligatorio_para_conciliar: true
+  conciliacion_mensual_obligatoria: true
+  tipos_movimiento:
+    - "Ingreso"
+    - "Salida"
+  categorias_movimiento:
+    - "Operativo"
+    - "Nómina"
+    - "Impuestos"
+    - "SaaS_Tech"
+    - "Proveedores"
+    - "Capital"
+  estados_conciliacion:
+    - "Pendiente"
+    - "Conciliado"
+    - "Observado"
+  horizontes_liquidez_dias: [30, 60, 90]
+  alerta_concentracion_cliente_pct: 35.0
+  hoja_sheets_destino: "Registro_Contable_Ingresos_Salidas"
+
+correos_funcionales:
+  prohibir_correos_personales_en_activos: true
+  roles_canonicos:
+    - id: "admin"
+      descripcion: "Administración de identidad raíz, consolas principales y seguridad"
+    - id: "infra"
+      descripcion: "Cloud, DNS, servidores VPS, proxies y bases de datos"
+    - id: "dev"
+      descripcion: "Repositorios GitHub, licencias de desarrollo y CI/CD"
+    - id: "facturacion"
+      descripcion: "Pasarelas de pago, cobranza, nómina y facturación electrónica"
+    - id: "soporte"
+      descripcion: "Mesa de ayuda, PQRS y atención a clientes"
+  proveedores_publicos_alias:
+    - "gmail.com"
+    - "outlook.com"
+    - "hotmail.com"
+    - "live.com"
+    - "yahoo.com"
+    - "proton.me"
+    - "protonmail.com"
+    - "icloud.com"
+  esquemas:
+    dominio_propio: "{rol}@{dominio}"
+    fase_inicial_alias: "{base}+{rol}@{proveedor}"
+  propiedad_herramientas:
+    google_workspace_drive: "admin"
+    github_organizacion: "dev"
+    hostinger_vps_hosting: "infra"
+    cloudflare_dns_proxy: "infra"
+    pasarelas_y_banca: "facturacion"
+    crm_y_mesa_ayuda: "soporte"
+    notion_workspace: "admin"
+    whatsapp_business: "soporte"
+  seguridad_accesos:
+    mfa_2fa_obligatorio: true
+    principio_minimo_privilegio: true
+    offboarding_max_horas: 24
+    prohibir_secretos_en_texto_plano: true
+
+relevos_y_whatsapp:
+  estados_tarea:
+    - "Bloqueado"
+    - "Pendiente"
+    - "En Progreso"
+    - "En Revisión QA"
+    - "Devuelto"
+    - "Completado"
+  campos_relevo:
+    - "ejecutor_id"
+    - "revisor_qa_id"
+    - "entregar_a_id"
+    - "accion_ia_post_entrega"
+  whatsapp_capas:
+    capa_1_comunidad_interna:
+      nombre: "[Nombre_Empresa] — Operación"
+      grupos:
+        - "Avisos_y_KPIs"
+        - "Relevos_IA_y_Tareas"
+        - "Operacion_y_Proyectos"
+        - "Soporte_Tech_y_Cambios"
+      solo_internos: true
+    capa_2_foraneos_aislados:
+      patron_grupo: "[Nombre_Empresa] x [Stakeholder]"
+      aislamiento_por_tercero: true
+      prohibir_mezcla_clientes: true
+    capa_3_canal_publico:
+      nombre: "[Nombre_Empresa] — Canal Oficial"
+      requiere_aprobacion_contenido: true
+      prohibir_datos_internos: true
+
+sustentabilidad:
+  concentracion_cliente:
+    umbral_critico_max_pct: 35.0
+    umbral_preventivo_pct: 28.0
+    accion_alerta: "Emitir reporte de riesgo de concentración y activar plan comercial de diversificación."
+  liquidez_y_runway:
+    horizontes_proyeccion_dias: [30, 60, 90]
+    runway_verde_min_meses: 6.0
+    runway_ambar_min_meses: 3.0
+    runway_critico_menor_meses: 3.0
+    accion_alerta: "Activar plan de contingencia de flujo de caja, contención de gasto y aceleración de recaudo."
+  cartera_vencida:
+    alerta_comercial_dias: 30
+    bloqueo_servicios_dias: 60
+  retencion_y_servicio:
+    sla_primera_respuesta_horas: 4
+    monitoreo_churn_y_pqrs: true
+  continuidad_operativa:
+    backup_semanal_dias: 7
+    prueba_restauracion_trimestral_dias: 90
+    sops_obligatorios: true
+    plan_b_proveedores: true
+  eficiencia_costos_y_saas:
+    desviacion_presupuestal_verde_max_pct: 5.0
+    desviacion_presupuestal_ambar_max_pct: 12.0
+    auditoria_saas_sprawl_inactividad_dias: 30
+
+sostenibilidad_esg:
+  umbrales_globales:
+    esg_verde_min_pct: 85.0
+    esg_ambar_min_pct: 70.0
+    sgsst_obligatorio_pct: 100.0
+  etica_ia_y_datos:
+    habeas_data_obligatorio: true
+    auditoria_propiedad_intelectual: true
+    human_in_the_loop_produccion: true
+    human_in_the_loop_finanzas: true
+  por_sector:
+    servicios:
+      criterios:
+        - "Protocolo Cero Papel y firma electrónica legal"
+        - "Cumplimiento 100% SG-SST y balance de cargas laborales"
+        - "Protección de datos personales (Habeas Data) en expedientes"
+        - "Disposición certificada de RAEE"
+    comercio:
+      criterios:
+        - "Empaques reciclables, biodegradables o de economía circular"
+        - "Trazabilidad documental de proveedores sostenibles"
+        - "Políticas transparentes de devoluciones, garantías y merma responsable"
+        - "Eficiencia energética en bodega y logística"
+    manufactura_agro:
+      criterios:
+        - "Trazabilidad de materias primas y lotes de producción"
+        - "Control mensual de huella hídrica, energía eléctrica y combustibles"
+        - "Plan integral de gestión de residuos industriales/orgánicos y licencias ambientales"
+        - "Seguridad industrial y cumplimiento SG-SST en planta o campo"
+    tecnologia_saas:
+      criterios:
+        - "Proveedores cloud con certificación Green Hosting / neutralidad de carbono"
+        - "Ciberseguridad obligatoria (2FA, RBAC, cero secretos en repositorios)"
+        - "Auditoría de licenciamiento Open Source y propiedad intelectual"
+        - "Optimización de cargas de cómputo y política Cero Papel"
+    salud_educacion:
+      criterios:
+        - "Custodia reforzada y cifrado de datos sensibles (historias clínicas / registros académicos)"
+        - "Cumplimiento estricto de protocolos de bioseguridad y gestión de residuos especiales"
+        - "Habilitación y acreditación vigente ante autoridad competente"
+        - "Bienestar laboral, prevención de burnout y capacitación continua"
+
+dimensiones_kpi:
+  identidad_marca:
+    nombre: "Identidad & Marca"
+    unidad: "%"
+    meta_verde: 90.0
+    umbral_ambar: 70.0
+    inverso: false
+  legal_cumplimiento:
+    nombre: "Legal & Cumplimiento"
+    unidad: "%"
+    meta_verde: 100.0
+    umbral_ambar: 75.0
+    inverso: false
+  financiero_runway:
+    nombre: "Financiero & Runway"
+    unidad: "meses"
+    meta_verde: 6.0
+    umbral_ambar: 3.0
+    inverso: false
+  sostenibilidad_esg:
+    nombre: "Sostenibilidad ESG"
+    unidad: "%"
+    meta_verde: 85.0
+    umbral_ambar: 70.0
+    inverso: false
+  inventario_activos:
+    nombre: "Inventario & Activos"
+    unidad: "%"
+    meta_verde: 95.0
+    umbral_ambar: 80.0
+    inverso: false
+  costos_saas:
+    nombre: "Costos & SaaS"
+    unidad: "%"
+    meta_verde: 5.0
+    umbral_ambar: 12.0
+    inverso: true

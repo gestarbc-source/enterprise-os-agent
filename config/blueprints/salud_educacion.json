@@ -1,0 +1,203 @@
+{
+  "nicho_id": "salud_educacion",
+  "nombre_nicho": "Salud y Educación",
+  "carpeta_blueprint": "05_Salud_y_Educacion",
+  "codigos_ciiu_referencia": ["8621", "8699", "8544", "8551"],
+  "subcarpetas_adicionales": [
+    "08_Habilitacion_REPS_y_Protocolos",
+    "08_Habilitacion_REPS_y_Protocolos/01_Acreditacion_y_Licencias",
+    "08_Habilitacion_REPS_y_Protocolos/02_Registros_Regulados_Cifrados",
+    "09_Gestion_Riesgo_Clinico_y_Academico"
+  ],
+  "documentos_requeridos": [
+    {"codigo_area": "LEG", "tipo_doc": "CCB", "descripcion": "CertificadoExistenciaRepresentacion", "vigencia_dias": 90},
+    {"codigo_area": "LEG", "tipo_doc": "CER", "descripcion": "HabilitacionREPS_o_RegistroCalificado", "vigencia_dias": 365},
+    {"codigo_area": "OPS", "tipo_doc": "SOP", "descripcion": "ProtocolosBioseguridad_y_CalidadServicio", "vigencia_dias": 180},
+    {"codigo_area": "DEV", "tipo_doc": "POL", "descripcion": "CustodiaDatosSensibles_y_Consentimiento", "vigencia_dias": 365},
+    {"codigo_area": "THU", "tipo_doc": "CER", "descripcion": "VerificacionTitulos_y_SG_SST", "vigencia_dias": 365}
+  ],
+  "kpis_especificos": [
+    {
+      "dimension": "Identidad & Marca",
+      "codigo": "KPI-ID-01",
+      "nombre": "Portal Institucional, Accesibilidad y Señalética",
+      "actual": 88.0,
+      "meta": 90.0,
+      "unidad": "%",
+      "inverso": false,
+      "metrica_sectorial": "Canales oficiales de atención y PQRS"
+    },
+    {
+      "dimension": "Legal & Cumplimiento",
+      "codigo": "KPI-LEG-01",
+      "nombre": "Habilitación, Acreditación y Protocolos Regulados",
+      "actual": 94.0,
+      "meta": 100.0,
+      "unidad": "%",
+      "inverso": false,
+      "metrica_sectorial": "Índice de cumplimiento normativo: 94%"
+    },
+    {
+      "dimension": "Financiero & Runway",
+      "codigo": "KPI-FIN-01",
+      "nombre": "Runway y Recaudo de Cartera Institucional",
+      "actual": 2.7,
+      "meta": 6.0,
+      "unidad": "meses",
+      "inverso": false,
+      "metrica_sectorial": "Alerta cartera >30d/60d activa; foco en liquidez"
+    },
+    {
+      "dimension": "Sostenibilidad ESG",
+      "codigo": "KPI-ESG-01",
+      "nombre": "Custodia Datos Sensibles, Bioseguridad y Bienestar",
+      "actual": 91.0,
+      "meta": 85.0,
+      "unidad": "%",
+      "inverso": false,
+      "metrica_sectorial": "Nivel de satisfacción (NPS): +68"
+    },
+    {
+      "dimension": "Inventario & Activos",
+      "codigo": "KPI-INV-01",
+      "nombre": "Capacidad Instalada y Disponibilidad de Insumos",
+      "actual": 93.0,
+      "meta": 95.0,
+      "unidad": "%",
+      "inverso": false,
+      "metrica_sectorial": "Ocupación de agenda/aulas: 84%"
+    },
+    {
+      "dimension": "Costos & SaaS",
+      "codigo": "KPI-CST-01",
+      "nombre": "Desviación Presupuestal y Sistemas Clínicos/LMS",
+      "actual": 4.9,
+      "meta": 5.0,
+      "unidad": "%",
+      "inverso": true,
+      "metrica_sectorial": "Control de licencias LMS/Historia Clínica"
+    }
+  ],
+  "reglas_sostenibilidad_esg": [
+    "Custodia reforzada y cifrado obligatorio para datos sensibles y consentimientos",
+    "Cumplimiento de normativa de bioseguridad y disposición de residuos especiales",
+    "Vigencia permanente de habilitaciones, acreditaciones y estándares de calidad",
+    "Monitoreo de carga asistencial/docente para prevenir burnout del talento humano"
+  ],
+  "radar_metricas_base": {
+    "diversificacion_clientes": 78,
+    "runway_liquidez": 45,
+    "salud_cartera": 62,
+    "continuidad_sops": 94,
+    "eficiencia_saas": 85,
+    "cero_papel_digital": 88,
+    "bienestar_sgsst": 91,
+    "etica_datos_ia": 97
+  },
+  "contabilidad_base": {
+    "saldo_inicial_caja": 11000.0,
+    "cuentas_por_cobrar_30d": 5800.0,
+    "cuentas_por_cobrar_60d": 4900.0,
+    "cuentas_por_cobrar_90d": 1200.0,
+    "movimientos_iniciales": [
+      {
+        "id_movimiento": "MOV-202612-001",
+        "fecha": "2026-12-02",
+        "tipo": "Ingreso",
+        "categoria": "Operativo",
+        "monto": 9200.0,
+        "tercero": "[Convenio_Institucional_A]",
+        "proyecto_id": "PRJ-01",
+        "documento_soporte_id": "FIN_FAC_Convenio01_2026-12-02_v1.pdf",
+        "estado_conciliacion": "Conciliado",
+        "notas": "Pago parcial de servicios asistenciales/académicos."
+      },
+      {
+        "id_movimiento": "MOV-202612-002",
+        "fecha": "2026-12-10",
+        "tipo": "Salida",
+        "categoria": "Nómina",
+        "monto": 6100.0,
+        "tercero": "[Equipo_Especialistas]",
+        "proyecto_id": "PRJ-01",
+        "documento_soporte_id": "THU_FAC_Honorarios_2026-12-10_v1.pdf",
+        "estado_conciliacion": "Conciliado",
+        "notas": "Honorarios profesionales y SG-SST."
+      },
+      {
+        "id_movimiento": "MOV-202612-003",
+        "fecha": "2026-12-14",
+        "tipo": "Salida",
+        "categoria": "Impuestos",
+        "monto": 1400.0,
+        "tercero": "[Autoridad_Tributaria]",
+        "proyecto_id": "ACT-01-01",
+        "documento_soporte_id": "FIN_FAC_Declaracion_2026-12-14_v1.pdf",
+        "estado_conciliacion": "Conciliado",
+        "notas": "Cumplimiento fiscal mensual."
+      }
+    ]
+  },
+  "backlog_onboarding": [
+    {
+      "ID_Item": "PRJ-01",
+      "Tipo_Nivel": "Proyecto",
+      "Nombre_Iniciativa": "Sistema de Habilitación, Calidad y Custodia de Datos — [Nombre_Empresa]",
+      "Dominio_Principal": "08_Habilitacion_REPS_y_Protocolos",
+      "Ruta_Destino_Drive": "08_Habilitacion_REPS_y_Protocolos/01_Acreditacion_y_Licencias",
+      "Archivos_a_Modificar": "Protocolos_Calidad; Matriz_Habilitacion",
+      "Tipo_Ejecucion": "Humano",
+      "Stakeholder_ID": "STK-01 (Dirección Científica / Académica)",
+      "Responsable": "Director de Calidad",
+      "Ejecutor_ID": "EMP-CAL-01",
+      "Revisor_QA_ID": "IA-CHIEF-STAFF",
+      "Entregar_A_ID": "EMP-DIR-01",
+      "Accion_IA_Post_Entrega": "Verificar cumplimiento documental y actualizar Calendario Maestro Notion.",
+      "Fecha_Inicio": "2026-12-16",
+      "Fecha_Vencimiento": "2027-01-20",
+      "Avance_%": 60,
+      "Estado": "En Progreso",
+      "Notas_y_Dependencias": "Auditoría documental previa a visita de habilitación."
+    },
+    {
+      "ID_Item": "ACT-01-01",
+      "Tipo_Nivel": "Actividad",
+      "Nombre_Iniciativa": "Plan de choque de recaudo de cartera >30d y mejora de runway",
+      "Dominio_Principal": "03_Banca_y_Finanzas",
+      "Ruta_Destino_Drive": "03_Banca_y_Finanzas/04_Cartera_y_Facturacion",
+      "Archivos_a_Modificar": "Flujo_Caja_90d.xlsx; Cartera_Vencida.csv",
+      "Tipo_Ejecucion": "Humano",
+      "Stakeholder_ID": "STK-03 (Dirección Financiera)",
+      "Responsable": "Tesorería",
+      "Ejecutor_ID": "EMP-FIN-01",
+      "Revisor_QA_ID": "EMP-DIR-01",
+      "Entregar_A_ID": "IA-CHIEF-STAFF",
+      "Accion_IA_Post_Entrega": "Recalcular runway 30/60/90d y emitir recordatorio por WhatsApp Capa 2 aislado.",
+      "Fecha_Inicio": "2026-12-16",
+      "Fecha_Vencimiento": "2026-12-31",
+      "Avance_%": 30,
+      "Estado": "Devuelto",
+      "Notas_y_Dependencias": "Runway por debajo de 3 meses activa alerta crítica."
+    },
+    {
+      "ID_Item": "TAR-01-01-A",
+      "Tipo_Nivel": "Tarea",
+      "Nombre_Iniciativa": "Generar recordatorios automáticos de vencimiento de pólizas y consentimientos",
+      "Dominio_Principal": "09_Gestion_Riesgo_Clinico_y_Academico",
+      "Ruta_Destino_Drive": "09_Gestion_Riesgo_Clinico_y_Academico",
+      "Archivos_a_Modificar": "Registro_Proyectos_y_Tareas; Alertas_Vigencia",
+      "Tipo_Ejecucion": "Máquina IA",
+      "Stakeholder_ID": "STK-02 (Oficial de Cumplimiento)",
+      "Responsable": "Enterprise-OS Agent",
+      "Ejecutor_ID": "IA-CHIEF-STAFF",
+      "Revisor_QA_ID": "EMP-LEG-01",
+      "Entregar_A_ID": "EMP-CAL-01",
+      "Accion_IA_Post_Entrega": "Programar alertas 45d/60d/90d en Calendario Maestro y Capa 1.",
+      "Fecha_Inicio": "2026-12-17",
+      "Fecha_Vencimiento": "2026-12-23",
+      "Avance_%": 90,
+      "Estado": "En Revisión QA",
+      "Notas_y_Dependencias": "Alertas a 45 días para pólizas y 60/90 días para CCB."
+    }
+  ]
+}
