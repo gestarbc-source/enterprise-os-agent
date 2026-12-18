@@ -48,7 +48,7 @@ jobs:
 
       - name: Compilar módulos Python y ejecutar pytest
         run: |
-          python -m py_compile src/sync_tokens.py src/google_workspace.py src/enterprise_agent.py src/models/*.py src/workflows/*.py skills/change_manager.py
+          python -m py_compile src/sync_tokens.py src/google_workspace.py src/enterprise_agent.py src/models/*.py src/workflows/*.py skills/*.py
           pytest -v
 
       - name: Publicar artefacto estático web/

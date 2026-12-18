@@ -122,6 +122,16 @@ python3 -m http.server 8080 --directory web
 ```
 Luego abre `http://localhost:8080` en tu navegador.
 
+### 3.7 Descubrimiento Estratégico e Informe Semestral (`analyze-strategy`)
+```bash
+# Extrae Stakeholders, Matriz 2x2 depurada, Problemas, Soluciones y genera DOCX/XLSX/HTML/MD
+python src/enterprise_agent.py analyze-strategy \
+  --source ruta/investigacion.zip \
+  --context-json ruta/contexto_semestral.json \
+  --output-dir ruta/entregables_semestre
+```
+Ver detalles en [docs/metodologia_inteligencia_estrategica.md](docs/metodologia_inteligencia_estrategica.md).
+
 ---
 
 ## 4. Integración con Google Drive / Sheets y Notion Hub

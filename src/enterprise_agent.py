@@ -894,6 +894,42 @@ class EnterpriseAgent:
         records = [dict(zip(headers, row)) for row in table["rows"]]
         return self.connector.sync_historial_cambios(records)
 
+    def ejecutar_inteligencia_estrategica(
+        self,
+        source_path: Path,
+        output_dir: Path,
+        context_path: Optional[Path] = None,
+        previous_json_path: Optional[Path] = None,
+        anonymize: bool = False,
+        fecha_corte: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """Ejecuta el motor de descubrimiento estratégico y genera los entregables corporativos."""
+        from skills.corporate_report_generator import CorporateReportGenerator
+        from skills.strategic_intelligence import StrategicIntelligenceEngine
+
+        engine = StrategicIntelligenceEngine()
+        dataset = engine.analyze(
+            source_path=source_path,
+            context_path=context_path,
+            previous_json_path=previous_json_path,
+            anonymize=anonymize,
+        )
+        generator = CorporateReportGenerator(tokens_path=DESIGN_TOKENS_PATH)
+        archivos = generator.generate_all(
+            dataset=dataset,
+            output_dir=output_dir,
+            fecha_corte=fecha_corte,
+        )
+        return {
+            "status": "ok",
+            "empresa": dataset["meta"]["empresa"],
+            "stakeholders_total": dataset["stakeholders"]["total_stakeholders"],
+            "problemas_total": dataset["problemas"]["total_problemas"],
+            "soluciones_total": dataset["soluciones"]["total_soluciones"],
+            "auditoria_matriz": dataset["stakeholders"]["auditoria_matriz"],
+            "archivos_generados": archivos,
+        }
+
 
 def _interactive_prompt(prompt_text: str, default: str) -> str:
     resp = input(f"{prompt_text} [{default}]: ").strip()
@@ -947,6 +983,17 @@ def main(argv: Optional[List[str]] = None) -> int:
     p_web.add_argument("--empresa", default="[Nombre_Empresa]")
     p_web.add_argument("--nicho", choices=VALID_NICHOS, default="servicios")
     p_web.add_argument("--correo", default="contacto@[Dominio]")
+
+    p_strat = subparsers.add_parser(
+        "analyze-strategy",
+        help="Descubre Stakeholders, Problemas y Soluciones desde investigación (.zip/carpeta) y genera entregables",
+    )
+    p_strat.add_argument("--source", type=Path, required=True, help="Ruta a .zip o carpeta de investigación")
+    p_strat.add_argument("--output-dir", type=Path, required=True, help="Carpeta de salida para reportes")
+    p_strat.add_argument("--context-json", type=Path, default=None, help="Contexto operativo JSON/YAML")
+    p_strat.add_argument("--previous-json", type=Path, default=None, help="Dataset JSON del corte previo")
+    p_strat.add_argument("--fecha", default=None, help="Fecha de corte YYYY-MM-DD")
+    p_strat.add_argument("--anonymize", action="store_true", help="Anonimiza datos propios para Plantilla Base")
 
     args = parser.parse_args(argv)
     agent = EnterpriseAgent()
@@ -1071,6 +1118,18 @@ def main(argv: Optional[List[str]] = None) -> int:
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(json.dumps({"status": "ok", "output": str(out)}, ensure_ascii=False, indent=2))
+        return 0
+
+    if args.command == "analyze-strategy":
+        res = agent.ejecutar_inteligencia_estrategica(
+            source_path=args.source,
+            output_dir=args.output_dir,
+            context_path=args.context_json,
+            previous_json_path=args.previous_json,
+            anonymize=args.anonymize,
+            fecha_corte=args.fecha,
+        )
+        print(json.dumps(res, ensure_ascii=False, indent=2))
         return 0
 
     return 0
