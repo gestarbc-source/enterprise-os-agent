@@ -74,6 +74,11 @@ def _format_docx_table(table: Any, headers: List[str], rows: List[List[Any]], pr
             _set_cell_bg(cell, bg)
 
 
+def _format_cuadrantes(s: Dict[str, Any]) -> str:
+    cuads = s.get("cuadrantes") or [s["cuadrante"]]
+    return " + ".join(cuads)
+
+
 class CorporateReportGenerator:
     """Genera entregables corporativos DOCX, XLSX, HTML y MD usando design_tokens.json."""
 
@@ -141,31 +146,50 @@ class CorporateReportGenerator:
         stks = stk_block["stakeholders"]
         matriz = stk_block["matriz_poder_interes"]
         audit = stk_block["auditoria_matriz"]
+        total_asig = stk_block.get("total_asignaciones_panel", sum(len(v) for v in matriz.values()))
+        modo_mp = stk_block.get("modo_multipanel", True)
+        actores_mp = audit.get("actores_multipanel", [])
 
         doc = self._new_docx(
             title=f"Mapa de Stakeholders y Matriz Poder vs. Interés — {empresa}",
-            subtitle=f"Corte: {periodo} | Total Stakeholders: {len(stks)} | Nomenclatura Enterprise-OS",
+            subtitle=f"Corte: {periodo} | Stakeholders Únicos: {len(stks)} | Asignaciones en Paneles 2x2: {total_asig} | Nomenclatura Enterprise-OS",
         )
 
-        self._add_h2(doc, "1. Resumen Ejecutivo y Auditoría de Consistencia 2x2")
-        doc.add_paragraph(
-            f"Este documento consolida los {len(stks)} grupos de interés identificados para {empresa}, "
-            "cruzando los insumos históricos de investigación estratégica con la operación societaria, "
-            "fiscal, bancaria y tecnológica vigente. El motor automatizado ejecutó depuración de cuadrantes "
-            "para asegurar que cada stakeholder tenga una única clasificación operativa y canal asignado."
-        )
-        doc.add_paragraph(
-            f"• Duplicados resueltos automáticamente: {len(audit.get('duplicados_resueltos', []))}"
-        )
-        for dup in audit.get("duplicados_resueltos", []):
+        self._add_h2(doc, "1. Resumen Ejecutivo y Auditoría de Consistencia 2x2 (Multi-Panel)")
+        if modo_mp:
             doc.add_paragraph(
-                f"   - {dup['grupo']}: aparecía en {dup['cuadrantes_previos']} -> consolidado por puntaje."
+                f"Este documento consolida los {len(stks)} grupos de interés únicos identificados para {empresa} "
+                f"({total_asig} ubicaciones activas en los 4 paneles de la Matriz Poder vs. Interés), cruzando los insumos "
+                "históricos de investigación estratégica con la operación societaria, fiscal, bancaria y tecnológica vigente. "
+                "Se habilitó la regla Multi-Panel 2x2: un mismo stakeholder puede participar simultáneamente en distintos "
+                "cuadrantes cuando agrupa subsegmentos con distinto nivel de poder contractual o ejerce roles duales según la fase del proyecto."
             )
+            doc.add_paragraph(
+                f"• Stakeholders Multi-Panel activos (presentes en 2+ cuadrantes): {len(actores_mp)}"
+            )
+            for mp in actores_mp:
+                cuads_txt = " + ".join(mp["cuadrantes"])
+                doc.add_paragraph(
+                    f"   - {mp['stk_id']} {mp['grupo']} [{cuads_txt}]: {mp.get('nota', 'Gestión diferenciada por subsegmento o rol.')}"
+                )
+        else:
+            doc.add_paragraph(
+                f"Este documento consolida los {len(stks)} grupos de interés identificados para {empresa}, "
+                "ejecutado en modo de cuadrante único (--single-quadrant)."
+            )
+        if audit.get("duplicados_resueltos"):
+            doc.add_paragraph(
+                f"• Duplicados consolidados a cuadrante único: {len(audit.get('duplicados_resueltos', []))}"
+            )
+            for dup in audit.get("duplicados_resueltos", []):
+                doc.add_paragraph(
+                    f"   - {dup['grupo']}: aparecía en {dup['cuadrantes_previos']} -> consolidado por puntaje."
+                )
         doc.add_paragraph(
             f"• Huérfanos clasificados desde tabla maestra: {len(audit.get('huerfanos_clasificados', []))}"
         )
         for h in audit.get("huerfanos_clasificados", []):
-            doc.add_paragraph(f"   - {h}: clasificado en cuadrante único según mandato regulatorio e interés.")
+            doc.add_paragraph(f"   - {h}: clasificado según mandato regulatorio e interés.")
         if audit.get("agregados_desde_contexto"):
             doc.add_paragraph(
                 "• Actores institucionales incorporados del ciclo de formalización vigente: "
@@ -173,6 +197,10 @@ class CorporateReportGenerator:
             )
 
         self._add_h2(doc, "2. Distribución en Matriz Poder vs. Interés (2x2)")
+        doc.add_paragraph(
+            f"Total de stakeholders únicos: {len(stks)} | Total de asignaciones en paneles 2x2: {total_asig}. "
+            "Los grupos marcados con [Multi-Panel] participan en más de un cuadrante y reciben gestión diferenciada."
+        )
         quad_rows = []
         acciones = {
             "Promotores": "Gestionar de cerca (comités, seguimiento continuo, compliance estricto)",
@@ -182,7 +210,10 @@ class CorporateReportGenerator:
         }
         for q_name in ("Promotores", "Latentes", "Defensores", "Indiferentes"):
             items = matriz.get(q_name, [])
-            nombres = "; ".join(f"{s['stk_id']} {s['grupo']}" for s in items)
+            nombres = "; ".join(
+                f"{s['stk_id']} {s['grupo']}{' [Multi-Panel]' if s.get('es_multipanel') else ''}"
+                for s in items
+            )
             quad_rows.append([f"{q_name} ({len(items)})", acciones[q_name], nombres or "Sin actores"])
         table_q = doc.add_table(rows=1, cols=3)
         _format_docx_table(
@@ -198,7 +229,7 @@ class CorporateReportGenerator:
             [
                 s["stk_id"],
                 s["grupo"],
-                f"{s['cuadrante']} (P:{s['poder_score']} / I:{s['interes_score']})",
+                f"{_format_cuadrantes(s)}{' [Multi-Panel]' if s.get('es_multipanel') else ''} (P:{s['poder_score']} / I:{s['interes_score']})",
                 s["intereses_clave"],
                 s["problemas_percibidos"],
                 s["estrategia_gestion"],
@@ -209,7 +240,7 @@ class CorporateReportGenerator:
         table_s = doc.add_table(rows=1, cols=7)
         _format_docx_table(
             table_s,
-            ["ID", "Grupo (Stakeholder)", "Cuadrante / Score", "Intereses Clave", "Problemas Percibidos", "Estrategia de Gestión", "Canal WhatsApp / Correo"],
+            ["ID", "Grupo (Stakeholder)", "Cuadrante(s) / Score", "Intereses Clave", "Problemas Percibidos", "Estrategia de Gestión", "Canal WhatsApp / Correo"],
             stk_rows,
             self.colors["primary"],
             self.colors["bg_elevated"],
@@ -226,7 +257,7 @@ class CorporateReportGenerator:
                 [
                     s["stk_id"],
                     s["grupo"],
-                    s["cuadrante"],
+                    _format_cuadrantes(s),
                     ", ".join(prbs) or "Transversal",
                     ", ".join(sols) or "Transversal",
                 ]
@@ -234,7 +265,7 @@ class CorporateReportGenerator:
         table_t = doc.add_table(rows=1, cols=5)
         _format_docx_table(
             table_t,
-            ["ID", "Stakeholder", "Cuadrante", "Problemas Asociados", "Soluciones Asignadas"],
+            ["ID", "Stakeholder", "Cuadrante(s)", "Problemas Asociados", "Soluciones Asignadas"],
             trace_rows,
             self.colors["primary"],
             self.colors["bg_elevated"],
@@ -286,15 +317,25 @@ class CorporateReportGenerator:
         else:
             doc.add_paragraph("Registro societario, estatutos, RUT y libros oficiales en seguimiento bajo 01_Legal_y_CCB.")
 
-        self._add_h2(doc, "3. Mapa de Stakeholders y Priorización 2x2")
+        self._add_h2(doc, "3. Mapa de Stakeholders y Priorización 2x2 (Multi-Panel)")
         matriz = stks["matriz_poder_interes"]
+        total_asig = stks.get("total_asignaciones_panel", sum(len(v) for v in matriz.values()))
+        actores_mp = stks.get("auditoria_matriz", {}).get("actores_multipanel", [])
         doc.add_paragraph(
-            f"Total de actores mapeados: {stks['total_stakeholders']} "
-            f"(Promotores: {len(matriz['Promotores'])}, Latentes: {len(matriz['Latentes'])}, "
-            f"Defensores: {len(matriz['Defensores'])}, Indiferentes: {len(matriz['Indiferentes'])})."
+            f"Total de actores únicos mapeados: {stks['total_stakeholders']} "
+            f"({total_asig} asignaciones activas en los 4 paneles; {len(actores_mp)} multi-panel) — "
+            f"Promotores: {len(matriz['Promotores'])}, Latentes: {len(matriz['Latentes'])}, "
+            f"Defensores: {len(matriz['Defensores'])}, Indiferentes: {len(matriz['Indiferentes'])}."
         )
         rows_2x2 = [
-            [q, len(matriz[q]), "; ".join(s["grupo"] for s in matriz[q])]
+            [
+                q,
+                len(matriz[q]),
+                "; ".join(
+                    f"{s['grupo']}{' [Multi-Panel]' if s.get('es_multipanel') else ''}"
+                    for s in matriz[q]
+                ),
+            ]
             for q in ("Promotores", "Latentes", "Defensores", "Indiferentes")
         ]
         t_2x2 = doc.add_table(rows=1, cols=3)
@@ -468,10 +509,12 @@ class CorporateReportGenerator:
         stks = dataset["stakeholders"]["stakeholders"]
         _add_sheet(
             "01_Mapa_Stakeholders",
-            ["STK_ID", "Grupo", "Categoría", "Cuadrante", "Poder", "Interés", "Intereses_Clave", "Problemas_Percibidos", "Mandatos_Recursos", "Estrategia_Gestion", "Capa_WhatsApp", "Correo_Funcional"],
+            ["STK_ID", "Grupo", "Categoría", "Cuadrante_Primario", "Cuadrantes_2x2", "Es_MultiPanel", "Nota_MultiPanel", "Poder", "Interés", "Intereses_Clave", "Problemas_Percibidos", "Mandatos_Recursos", "Estrategia_Gestion", "Capa_WhatsApp", "Correo_Funcional"],
             [
                 [
                     s["stk_id"], s["grupo"], s["categoria"], s["cuadrante"],
+                    _format_cuadrantes(s), "Sí" if s.get("es_multipanel") else "No",
+                    s.get("nota_multipanel", ""),
                     s["poder_score"], s["interes_score"], s["intereses_clave"],
                     s["problemas_percibidos"], s["mandatos_recursos"], s["estrategia_gestion"],
                     s["capa_whatsapp"], s["correo_funcional"],
@@ -488,7 +531,10 @@ class CorporateReportGenerator:
                 [
                     q,
                     len(matriz[q]),
-                    "; ".join(f"{s['stk_id']} {s['grupo']}" for s in matriz[q]),
+                    "; ".join(
+                        f"{s['stk_id']} {s['grupo']}{' [Multi-Panel]' if s.get('es_multipanel') else ''}"
+                        for s in matriz[q]
+                    ),
                     "; ".join(f"{s['stk_id']}:{','.join(s['cuadrantes_originales']) or 'Nuevo/Huérfano'}" for s in matriz[q]),
                 ]
                 for q in ("Promotores", "Latentes", "Defensores", "Indiferentes")
@@ -580,7 +626,8 @@ class CorporateReportGenerator:
         stk_rows_html = "".join(
             f"<tr><td class='mono'>{html.escape(s['stk_id'])}</td>"
             f"<td><strong>{html.escape(s['grupo'])}</strong><br><small>{html.escape(s['personas_o_instituciones'])}</small></td>"
-            f"<td><span class='pill'>{html.escape(s['cuadrante'])}</span></td>"
+            f"<td><span class='pill'>{html.escape(_format_cuadrantes(s))}</span>"
+            f"{'<br><small class=\"mp-tag\">Multi-Panel</small>' if s.get('es_multipanel') else ''}</td>"
             f"<td>{html.escape(s['intereses_clave'])}</td>"
             f"<td>{html.escape(s['problemas_percibidos'])}</td>"
             f"<td>{html.escape(s['estrategia_gestion'])}</td>"
@@ -664,6 +711,7 @@ class CorporateReportGenerator:
     td {{ padding: 10px; border-bottom: 1px solid var(--border); vertical-align: top; }}
     .mono {{ font-family: {self.tokens['typography']['font_mono']}; font-size: 0.8rem; }}
     .pill {{ display: inline-block; padding: 2px 9px; border-radius: 999px; background: #E6F1F4; color: var(--primary); font-weight: 700; font-size: 0.75rem; }}
+    .mp-tag {{ display: inline-block; margin-top: 4px; color: var(--ambar-tx); background: var(--ambar-bg); padding: 1px 6px; border-radius: 999px; font-weight: 700; font-size: 0.68rem; }}
     .sev {{ display: inline-block; padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 0.75rem; }}
     .sev.ROJO {{ background: var(--rojo-bg); color: var(--rojo-tx); }}
     .sev.AMBAR {{ background: var(--ambar-bg); color: var(--ambar-tx); }}
@@ -679,7 +727,8 @@ class CorporateReportGenerator:
       <h1>{empresa} — Corte {periodo}</h1>
       <p>{html.escape(ctx.get("resumen_ejecutivo", "Consolidación de Mapa de Stakeholders, Matriz Poder vs. Interés, Marco Lógico, PESTEL, DOFA y Alternativas Estratégicas."))}</p>
       <div class="stats">
-        <div class="stat"><small>Stakeholders Mapeados</small><strong>{stk_block['total_stakeholders']}</strong></div>
+        <div class="stat"><small>Stakeholders Únicos</small><strong>{stk_block['total_stakeholders']}</strong></div>
+        <div class="stat"><small>Asignaciones Panel 2x2</small><strong>{stk_block.get('total_asignaciones_panel', sum(len(v) for v in matriz.values()))}</strong></div>
         <div class="stat"><small>Problemas Catalogados</small><strong>{dataset['problemas']['total_problemas']}</strong></div>
         <div class="stat"><small>Soluciones Sintetizadas</small><strong>{dataset['soluciones']['total_soluciones']}</strong></div>
         <div class="stat"><small>Fuentes Auditadas (SHA-256)</small><strong>{len(dataset.get('fuentes_auditadas', []))}</strong></div>
@@ -694,15 +743,16 @@ class CorporateReportGenerator:
     </nav>
 
     <section id="matriz-2x2">
-      <h2>1. Matriz Poder vs. Interés Depurada (2x2)</h2>
+      <h2>1. Matriz Poder vs. Interés (2x2 — Regla Multi-Panel)</h2>
       <div class="callout">
         <strong>Auditoría Automática:</strong>
-        Duplicados resueltos: {len(stk_block['auditoria_matriz'].get('duplicados_resueltos', []))} ·
+        Stakeholders Multi-Panel: {len(stk_block['auditoria_matriz'].get('actores_multipanel', []))} ·
+        Duplicados consolidados (--single-quadrant): {len(stk_block['auditoria_matriz'].get('duplicados_resueltos', []))} ·
         Huérfanos clasificados: {len(stk_block['auditoria_matriz'].get('huerfanos_clasificados', []))} ·
         Actores agregados de formalización: {len(stk_block['auditoria_matriz'].get('agregados_desde_contexto', []))}
       </div>
       <div class="quad-grid">
-        {''.join(f"<div class='quad-card'><h3>{html.escape(q)} ({len(matriz[q])})</h3><p>{html.escape('; '.join(s['grupo'] for s in matriz[q]))}</p></div>" for q in ('Promotores', 'Latentes', 'Defensores', 'Indiferentes'))}
+        {''.join(f"<div class='quad-card'><h3>{html.escape(q)} ({len(matriz[q])})</h3><p>{html.escape('; '.join(s['grupo'] + (' [Multi-Panel]' if s.get('es_multipanel') else '') for s in matriz[q]))}</p></div>" for q in ('Promotores', 'Latentes', 'Defensores', 'Indiferentes'))}
       </div>
     </section>
 
@@ -710,7 +760,7 @@ class CorporateReportGenerator:
       <h2>2. Catálogo Maestro de Stakeholders, Canal WhatsApp y Correo Funcional</h2>
       <div style="overflow-x:auto;">
         <table>
-          <thead><tr><th>ID</th><th>Grupo</th><th>Cuadrante</th><th>Intereses</th><th>Problemas Percibidos</th><th>Gestión</th><th>WhatsApp / Correo</th></tr></thead>
+          <thead><tr><th>ID</th><th>Grupo</th><th>Cuadrante(s)</th><th>Intereses</th><th>Problemas Percibidos</th><th>Gestión</th><th>WhatsApp / Correo</th></tr></thead>
           <tbody>{stk_rows_html}</tbody>
         </table>
       </div>
@@ -749,19 +799,22 @@ class CorporateReportGenerator:
     def generate_methodology_docs(self, dataset: Dict[str, Any], docx_path: Path, md_path: Path) -> tuple[Path, Path]:
         meta = dataset["meta"]
         empresa = meta.get("empresa", "[Nombre_Empresa]")
-        audit = dataset["stakeholders"]["auditoria_matriz"]
+        stk_block = dataset["stakeholders"]
+        audit = stk_block["auditoria_matriz"]
         fuentes = dataset.get("fuentes_auditadas", [])
+        total_asig = stk_block.get("total_asignaciones_panel", stk_block["total_stakeholders"])
 
         md_lines = [
             f"# Memoria Metodológica — Mapa de Stakeholders, Informe Semestral y Automatización ({empresa})",
             "",
-            f"**Versión:** 1.0 | **Periodo:** {meta.get('periodo', '2026-II')} | **Motor:** `skill_inteligencia_estrategica` + `skill_generador_informes_corporativos`",
+            f"**Versión:** 1.1 | **Periodo:** {meta.get('periodo', '2026-II')} | **Motor:** `skill_inteligencia_estrategica` + `skill_generador_informes_corporativos`",
             "",
             "## 1. Cómo se realizó este trabajo (Paso a Paso)",
             "1. **Ingesta automatizada con huella SHA-256:** Se procesó el paquete de investigación (6 libros `.xlsx` de Stakeholders, Poder vs. Interés, Marco Lógico, PESTEL, DOFA y Alternativas Estratégicas, más informes HTML y documentos societarios), calculando SHA-256 de cada archivo fuente.",
-            "2. **Descubrimiento, fusión y depuración 2x2 de Stakeholders:** Se consolidaron los grupos provenientes del libro `STAKEHOLDERS.xlsx`, se incorporaron los actores institucionales clave del ciclo de formalización vigente (`extra_stakeholders` en el contexto operativo) y se auditaron inconsistencias en la matriz Poder vs. Interés:",
-            f"   - Duplicados resueltos por puntaje: `{len(audit.get('duplicados_resueltos', []))}`",
-            f"   - Actores huérfanos clasificados: `{len(audit.get('huerfanos_clasificados', []))}`",
+            f"2. **Descubrimiento, fusión y auditoría Multi-Panel 2x2 de Stakeholders:** Se consolidaron {stk_block['total_stakeholders']} stakeholders únicos ({total_asig} asignaciones activas en los 4 paneles de la Matriz Poder vs. Interés), fusionando los grupos del libro `STAKEHOLDERS.xlsx` con los actores institucionales clave del contexto operativo (`extra_stakeholders`):",
+            f"   - Stakeholders Multi-Panel (presentes en 2+ cuadrantes por subsegmentos o roles duales): `{len(audit.get('actores_multipanel', []))}`",
+            f"   - Duplicados consolidados a cuadrante único (solo si se usa `--single-quadrant`): `{len(audit.get('duplicados_resueltos', []))}`",
+            f"   - Actores huérfanos clasificados desde tabla maestra: `{len(audit.get('huerfanos_clasificados', []))}`",
             f"   - Actores nuevos del contexto incorporados: `{len(audit.get('agregados_desde_contexto', []))}`",
             "3. **Enrutamiento a WhatsApp 3 Capas y Correos Funcionales:** A cada stakeholder se le asignó su capa aislada de WhatsApp (`Capa 1 Interna`, `Capa 2 Individual por Tercero`, `Capa 3 Canal Público`) y correo funcional (`admin@`, `infra@`, `dev@`, `facturacion@`, `soporte@`).",
             "4. **Grafo de Problemas (`PRB-*`) y Soluciones (`SOL-*`):** Se unificaron causas raíz del Árbol de Problemas (5 Porqués), debilidades/amenazas DOFA y riesgos PESTEL, cruzándolos contra estrategias `FO/DO/FA/DA`, medios del Árbol de Objetivos y la matriz de Alternativas Estratégicas.",
@@ -825,6 +878,114 @@ class CorporateReportGenerator:
         docx_path.parent.mkdir(parents=True, exist_ok=True)
         doc.save(str(docx_path))
         return docx_path, md_path
+
+    def markdown_to_branded_docx(
+        self,
+        md_path: Path,
+        docx_path: Path,
+        title: str,
+        subtitle: str,
+    ) -> Path:
+        """Convierte una especificación Markdown (encabezados, tablas, código y listas) en DOCX con design_tokens."""
+        md_path = Path(md_path)
+        lines = md_path.read_text(encoding="utf-8").splitlines()
+        doc = self._new_docx(title=title, subtitle=subtitle)
+
+        in_code = False
+        code_buf: List[str] = []
+        table_buf: List[List[str]] = []
+
+        def _flush_table() -> None:
+            if not table_buf:
+                return
+            headers = table_buf[0]
+            data_rows = []
+            for row in table_buf[1:]:
+                # Ignorar línea separadora Markdown | :--- | ---: |
+                if all(re.fullmatch(r":?-{2,}:?", c.strip()) for c in row if c.strip()):
+                    continue
+                padded = row + [""] * max(0, len(headers) - len(row))
+                data_rows.append(padded[: len(headers)])
+            if headers:
+                t = doc.add_table(rows=1, cols=len(headers))
+                _format_docx_table(
+                    t,
+                    [h.replace("**", "").replace("`", "").strip() for h in headers],
+                    [[c.replace("**", "").replace("`", "").strip() for c in r] for r in data_rows],
+                    self.colors["primary"],
+                    self.colors["bg_elevated"],
+                )
+                doc.add_paragraph()
+            table_buf.clear()
+
+        def _flush_code() -> None:
+            if not code_buf:
+                return
+            p = doc.add_paragraph()
+            p.paragraph_format.left_indent = Inches(0.25)
+            p.paragraph_format.space_before = Pt(4)
+            p.paragraph_format.space_after = Pt(6)
+            run = p.add_run("\n".join(code_buf))
+            run.font.name = "Courier New"
+            run.font.size = Pt(8.5)
+            run.font.color.rgb = _hex_to_rgb(self.colors["text_primary"])
+            code_buf.clear()
+
+        for raw in lines:
+            stripped = raw.strip()
+            if stripped.startswith("```"):
+                _flush_table()
+                if in_code:
+                    _flush_code()
+                    in_code = False
+                else:
+                    in_code = True
+                continue
+            if in_code:
+                code_buf.append(raw)
+                continue
+
+            if stripped.startswith("|") and stripped.endswith("|"):
+                cells = [c.strip() for c in stripped.strip("|").split("|")]
+                table_buf.append(cells)
+                continue
+            _flush_table()
+
+            if not stripped or stripped == "---":
+                continue
+            if stripped.startswith("# "):
+                # El título principal ya fue agregado por _new_docx; omitir duplicado
+                continue
+            if stripped.startswith("## "):
+                self._add_h2(doc, stripped[3:].replace("**", "").replace("`", ""))
+            elif stripped.startswith("### "):
+                self._add_h3(doc, stripped[4:].replace("**", "").replace("`", ""))
+            elif stripped.startswith(("- ", "* ")):
+                p = doc.add_paragraph()
+                p.paragraph_format.left_indent = Inches(0.2)
+                p.paragraph_format.space_after = Pt(2)
+                p.add_run("• " + stripped[2:].replace("**", "").replace("`", ""))
+            elif re.match(r"^\d+\.\s+", stripped):
+                p = doc.add_paragraph()
+                p.paragraph_format.left_indent = Inches(0.2)
+                p.paragraph_format.space_after = Pt(2)
+                p.add_run(stripped.replace("**", "").replace("`", ""))
+            elif stripped.startswith("> "):
+                p = doc.add_paragraph()
+                p.paragraph_format.left_indent = Inches(0.25)
+                r = p.add_run(stripped[2:].replace("**", "").replace("`", ""))
+                r.italic = True
+                r.font.color.rgb = _hex_to_rgb(self.colors["secondary"])
+            else:
+                doc.add_paragraph(stripped.replace("**", "").replace("`", ""))
+
+        _flush_table()
+        _flush_code()
+
+        docx_path = Path(docx_path)
+        docx_path.parent.mkdir(parents=True, exist_ok=True)
+        doc.save(str(docx_path))
+        return docx_path
 
     def generate_all(
         self,

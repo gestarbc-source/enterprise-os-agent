@@ -902,6 +902,7 @@ class EnterpriseAgent:
         previous_json_path: Optional[Path] = None,
         anonymize: bool = False,
         fecha_corte: Optional[str] = None,
+        allow_multi_quadrant: bool = True,
     ) -> Dict[str, Any]:
         """Ejecuta el motor de descubrimiento estratégico y genera los entregables corporativos."""
         from skills.corporate_report_generator import CorporateReportGenerator
@@ -913,6 +914,7 @@ class EnterpriseAgent:
             context_path=context_path,
             previous_json_path=previous_json_path,
             anonymize=anonymize,
+            allow_multi_quadrant=allow_multi_quadrant,
         )
         generator = CorporateReportGenerator(tokens_path=DESIGN_TOKENS_PATH)
         archivos = generator.generate_all(
@@ -924,6 +926,8 @@ class EnterpriseAgent:
             "status": "ok",
             "empresa": dataset["meta"]["empresa"],
             "stakeholders_total": dataset["stakeholders"]["total_stakeholders"],
+            "asignaciones_panel": dataset["stakeholders"]["total_asignaciones_panel"],
+            "modo_multipanel": dataset["stakeholders"]["modo_multipanel"],
             "problemas_total": dataset["problemas"]["total_problemas"],
             "soluciones_total": dataset["soluciones"]["total_soluciones"],
             "auditoria_matriz": dataset["stakeholders"]["auditoria_matriz"],
@@ -994,6 +998,11 @@ def main(argv: Optional[List[str]] = None) -> int:
     p_strat.add_argument("--previous-json", type=Path, default=None, help="Dataset JSON del corte previo")
     p_strat.add_argument("--fecha", default=None, help="Fecha de corte YYYY-MM-DD")
     p_strat.add_argument("--anonymize", action="store_true", help="Anonimiza datos propios para Plantilla Base")
+    p_strat.add_argument(
+        "--single-quadrant",
+        action="store_true",
+        help="Fuerza un único cuadrante 2x2 por stakeholder (desactiva el modo Multi-Panel por defecto)",
+    )
 
     args = parser.parse_args(argv)
     agent = EnterpriseAgent()
@@ -1128,6 +1137,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             previous_json_path=args.previous_json,
             anonymize=args.anonymize,
             fecha_corte=args.fecha,
+            allow_multi_quadrant=not args.single_quadrant,
         )
         print(json.dumps(res, ensure_ascii=False, indent=2))
         return 0

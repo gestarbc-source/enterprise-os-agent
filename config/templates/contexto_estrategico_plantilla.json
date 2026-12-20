@@ -1,0 +1,137 @@
+{
+  "empresa": "[Nombre_Empresa]",
+  "periodo": "2027-I",
+  "fecha_corte": "YYYY-MM-DD",
+  "nicho": "servicios",
+  "resumen_ejecutivo": "[Resumen ejecutivo del semestre: hitos de formalizacion, estado financiero, riesgos prioritarios y avances tecnologicos.]",
+  "identificadores_anonimizacion": {
+    "[Razon_Social_Real]": "[Nombre_Empresa]",
+    "[Dominio_Real]": "[Dominio]",
+    "[Correo_Real]": "[Correo_Principal]",
+    "[NIT_Real]": "[NIT]",
+    "[Matricula_Real]": "[Matricula_Mercantil]",
+    "[Entidad_Bancaria_Real]": "[Entidad_Bancaria]",
+    "[Cliente_Real_1]": "[Cliente_B2B_1]"
+  },
+  "extra_stakeholders": [
+    {
+      "grupo": "[Entidad_Registro_Mercantil]",
+      "intereses_clave": "Exactitud en matricula mercantil, libros oficiales y renovacion anual oportuna.",
+      "problemas_percibidos": "Desalineaciones documentales entre certificados y RUT o actualizaciones pendientes.",
+      "mandatos_recursos": "Autoridad de registro mercantil y certificados vigentes (60/90 dias).",
+      "estrategia_participacion": "Radicacion oportuna de actas y alertas preventivas 60/90 dias.",
+      "estrategia_gestion": "Gestionar de cerca: cruce exacto certificado vs. RUT vs. formularios bancarios.",
+      "personas_o_instituciones": "[Camara_de_Comercio]",
+      "cuadrante": "Promotores"
+    },
+    {
+      "grupo": "[Segmento_Clientes_Mixto_Ejemplo]",
+      "intereses_clave": "Cumplimiento normativo, rapidez en cotizacion y relacion costo-beneficio.",
+      "problemas_percibidos": "Subsegmentos con presupuesto limitado versus cuentas con mayor poder contractual.",
+      "mandatos_recursos": "Volumen agregado de ingresos y referidos del mercado objetivo.",
+      "estrategia_participacion": "Autoservicio y boletines para el segmento base; comites para cuentas clave.",
+      "estrategia_gestion": "Gestion diferenciada Multi-Panel segun tamano contractual y recurrencia.",
+      "personas_o_instituciones": "[Segmento_Clientes]",
+      "cuadrantes": [
+        "Promotores",
+        "Defensores"
+      ],
+      "nota_multipanel": "Ejemplo Multi-Panel 2x2: cuentas de alto contrato operan como Promotores y cuentas pequenas/transaccionales como Defensores."
+    },
+    {
+      "grupo": "[Entidad_Bancaria_Principal]",
+      "intereses_clave": "Vinculacion persona juridica sin inconsistencias KYC/SARLAFT.",
+      "problemas_percibidos": "Formularios incompletos o certificados vencidos (>60/90 dias).",
+      "mandatos_recursos": "Apertura de cuenta, recaudo y trazabilidad financiera.",
+      "estrategia_participacion": "Radicacion formal con soportes verificados.",
+      "estrategia_gestion": "Gestionar de cerca hasta completar vinculacion 100%.",
+      "personas_o_instituciones": "[Entidad_Bancaria]",
+      "cuadrante": "Latentes"
+    }
+  ],
+  "brechas_actuales": [
+    {
+      "titulo": "[Brecha_Critica_1]",
+      "descripcion": "Descripcion concreta del bloqueo operativo, legal, bancario o tecnologico.",
+      "severidad": "ROJO"
+    },
+    {
+      "titulo": "[Brecha_Moderada_2]",
+      "descripcion": "Descripcion de brecha en seguimiento con responsable y fecha objetivo.",
+      "severidad": "AMBAR"
+    }
+  ],
+  "soluciones_activas": [
+    {
+      "titulo": "[Iniciativa_Activa_1]",
+      "descripcion": "Accion ejecutada o en marcha con impacto medible sobre los problemas detectados.",
+      "prioridad": "P1",
+      "entregable": "[Ruta_o_Entregable_Drive_GitHub]"
+    }
+  ],
+  "hitos_legales": [
+    {
+      "item": "Constitucion y Estatutos",
+      "detalle": "[Tipo societario, fecha de registro, matricula y capital suscrito]",
+      "estado": "Completado / En progreso",
+      "soporte": "[Nombre_Archivo_Drive]"
+    },
+    {
+      "item": "RUT / Identificacion Tributaria",
+      "detalle": "[NIT, actividades CIIU y responsabilidades fiscales]",
+      "estado": "Vigente",
+      "soporte": "[Nombre_Archivo_Drive]"
+    }
+  ],
+  "finanzas_semestre": {
+    "capital_inicial": "[Monto_Capital]",
+    "total_ingresos": "[Monto_Ingresos]",
+    "total_salidas": "[Monto_Salidas]",
+    "caja_disponible": "[Monto_Caja_Disponible]",
+    "estado_banca": "[Porcentaje_y_Requisitos_Completados]"
+  },
+  "kpis_6_dimensiones": [
+    {
+      "dimension": "Identidad & Marca",
+      "actual": "0%",
+      "meta": "90%",
+      "semaforo": "AMBAR",
+      "observacion": "Aprobar design_tokens.json y dominio corporativo."
+    },
+    {
+      "dimension": "Legal & Cumplimiento",
+      "actual": "0%",
+      "meta": "100%",
+      "semaforo": "AMBAR",
+      "observacion": "Validar cruce CCB <-> RUT <-> Banca."
+    },
+    {
+      "dimension": "Financiero & Runway",
+      "actual": "0 meses",
+      "meta": ">=6 meses",
+      "semaforo": "ROJO",
+      "observacion": "Registrar ingresos/salidas con soporte obligatorio."
+    },
+    {
+      "dimension": "Sostenibilidad ESG",
+      "actual": "0%",
+      "meta": "85%",
+      "semaforo": "VERDE",
+      "observacion": "Seguimiento de indicadores ambientales, sociales y de gobernanza."
+    },
+    {
+      "dimension": "Inventario & Activos",
+      "actual": "0%",
+      "meta": "95%",
+      "semaforo": "VERDE",
+      "observacion": "Repositorios, carpetas Drive y activos criticos inventariados."
+    },
+    {
+      "dimension": "Costos & SaaS",
+      "actual": "0% desv.",
+      "meta": "<=5% desv.",
+      "semaforo": "VERDE",
+      "observacion": "Auditar SaaS sprawl, 2FA y correos funcionales."
+    }
+  ]
+}

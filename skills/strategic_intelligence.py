@@ -35,6 +35,7 @@ except ImportError:  # pragma: no cover
 
 IGNORED_PREFIXES = ("~$", "~", ".")
 IGNORED_PARTS = ("__MACOSX", "~BROMIUM")
+CANONICAL_QUADRANTS: Tuple[str, ...] = ("Promotores", "Latentes", "Defensores", "Indiferentes")
 
 
 def _sha256_file(path: Path) -> str:
@@ -119,6 +120,9 @@ class StakeholderRecord:
     poder_score: float
     interes_score: float
     cuadrante: str
+    cuadrantes: List[str] = field(default_factory=list)
+    es_multipanel: bool = False
+    nota_multipanel: str = ""
     cuadrantes_originales: List[str] = field(default_factory=list)
     capa_whatsapp: str = "Capa 2: Grupo Individual Aislado"
     correo_funcional: str = "soporte@[Dominio]"
@@ -401,9 +405,10 @@ class StrategicIntelligenceEngine:
         self,
         bundle: Dict[str, Any],
         context_data: Optional[Dict[str, Any]] = None,
+        allow_multi_quadrant: bool = True,
     ) -> Dict[str, Any]:
-        """Extrae, normaliza, fusiona con contexto y depura la Matriz Poder vs. Interés."""
-        raw_rows: List[Dict[str, str]] = []
+        """Extrae, normaliza, fusiona con contexto y audita la Matriz Poder vs. Interés (Multi-Panel por defecto)."""
+        raw_rows: List[Dict[str, Any]] = []
         quadrant_hints: Dict[str, List[str]] = {}
 
         for panel in bundle.get("xlsx_paneles", []):
@@ -468,6 +473,17 @@ class StrategicIntelligenceEngine:
                     continue
                 if any(_norm_key(existing["grupo"]) == _norm_key(grupo_extra) for existing in raw_rows):
                     continue
+                raw_cuadrantes = extra.get("cuadrantes")
+                cuadrantes_forzados: List[str] = []
+                if isinstance(raw_cuadrantes, list):
+                    for q in raw_cuadrantes:
+                        qn = _norm_text(q)
+                        if qn in CANONICAL_QUADRANTS and qn not in cuadrantes_forzados:
+                            cuadrantes_forzados.append(qn)
+                single_q = _norm_text(extra.get("cuadrante", ""))
+                if single_q in CANONICAL_QUADRANTS and single_q not in cuadrantes_forzados:
+                    cuadrantes_forzados.insert(0, single_q)
+                cuadrantes_forzados = [q for q in CANONICAL_QUADRANTS if q in cuadrantes_forzados]
                 raw_rows.append(
                     {
                         "grupo": grupo_extra,
@@ -477,54 +493,106 @@ class StrategicIntelligenceEngine:
                         "estrategia_participacion": _norm_text(extra.get("estrategia_participacion", "")),
                         "estrategia_gestion": _norm_text(extra.get("estrategia_gestion", "")),
                         "personas_o_instituciones": _norm_text(extra.get("personas_o_instituciones", "")),
-                        "cuadrante_forzado": _norm_text(extra.get("cuadrante", "")),
+                        "cuadrante_forzado": single_q,
+                        "cuadrantes_forzados": cuadrantes_forzados,
+                        "nota_multipanel": _norm_text(extra.get("nota_multipanel", "")),
                         "origen": "contexto_operativo",
                     }
                 )
 
-        # Cruzar con hints originales de la matriz 2x2 para detectar duplicados y huérfanos
+        # Cruzar con hints originales de la matriz 2x2 para detectar multi-panel/duplicados y huérfanos
         stakeholders: List[StakeholderRecord] = []
         duplicados_detectados: List[Dict[str, Any]] = []
+        actores_multipanel: List[Dict[str, Any]] = []
         huerfanos_detectados: List[str] = []
 
         for idx, item in enumerate(raw_rows, start=1):
+            stk_id = f"STK-{idx:02d}"
             grupo = item["grupo"]
             grupo_norm = _norm_key(grupo)
-            matched_quads: List[str] = []
-            for q_name, texts in quadrant_hints.items():
+            matched_quads_raw: List[str] = []
+            for q_name in CANONICAL_QUADRANTS:
+                texts = quadrant_hints.get(q_name, [])
+                if not texts:
+                    continue
                 combined_q = _norm_key(" ".join(texts))
                 # Coincidencia por nombre completo o prefijo distintivo (hasta paréntesis o guion)
                 base_name = _norm_key(re.split(r"[\(\-]", grupo)[0])
                 if grupo_norm in combined_q or (len(base_name) >= 4 and base_name in combined_q):
-                    matched_quads.append(q_name)
+                    matched_quads_raw.append(q_name)
+            matched_quads = [q for q in CANONICAL_QUADRANTS if q in set(matched_quads_raw)]
 
-            if len(matched_quads) > 1:
+            if len(matched_quads) > 1 and not allow_multi_quadrant:
                 duplicados_detectados.append(
                     {"grupo": grupo, "cuadrantes_previos": matched_quads}
                 )
             elif len(matched_quads) == 0 and item.get("origen") != "contexto_operativo":
                 huerfanos_detectados.append(grupo)
 
-            poder, interes, cuadrante = self._score_poder_interes(
+            poder, interes, scored_cuadrante = self._score_poder_interes(
                 grupo=grupo,
                 mandatos=item["mandatos_recursos"],
                 intereses=item["intereses_clave"],
                 estrategia_gestion=item["estrategia_gestion"],
                 cuadrantes_hint=matched_quads,
             )
-            if item.get("cuadrante_forzado") in ("Promotores", "Latentes", "Defensores", "Indiferentes"):
-                cuadrante = item["cuadrante_forzado"]
-                if cuadrante in ("Promotores", "Latentes"):
-                    poder = max(poder, 4.2)
-                if cuadrante in ("Promotores", "Defensores"):
-                    interes = max(interes, 4.2)
+
+            cuadrantes_forzados = item.get("cuadrantes_forzados") or []
+            cuadrante_forzado = item.get("cuadrante_forzado", "")
+            es_multipanel = False
+            nota_multipanel = ""
+
+            if allow_multi_quadrant:
+                if cuadrantes_forzados:
+                    active_quads = [q for q in CANONICAL_QUADRANTS if q in cuadrantes_forzados]
+                elif len(matched_quads) >= 2:
+                    active_quads = list(matched_quads)
+                elif len(matched_quads) == 1:
+                    active_quads = [matched_quads[0]]
+                elif cuadrante_forzado in CANONICAL_QUADRANTS:
+                    active_quads = [cuadrante_forzado]
+                else:
+                    active_quads = [scored_cuadrante]
+
+                cuadrante = active_quads[0]
+                if len(active_quads) >= 2:
+                    es_multipanel = True
+                    nota_multipanel = item.get("nota_multipanel") or (
+                        f"Stakeholder multi-panel ({' + '.join(active_quads)}): "
+                        "requiere gestión diferenciada por subsegmento, poder contractual o rol operativo."
+                    )
+                    actores_multipanel.append(
+                        {
+                            "stk_id": stk_id,
+                            "grupo": grupo,
+                            "cuadrantes": active_quads,
+                            "nota": nota_multipanel,
+                        }
+                    )
+                if cuadrantes_forzados or cuadrante_forzado in CANONICAL_QUADRANTS:
+                    if any(q in ("Promotores", "Latentes") for q in active_quads):
+                        poder = max(poder, 4.2)
+                    if any(q in ("Promotores", "Defensores") for q in active_quads):
+                        interes = max(interes, 4.2)
+            else:
+                cuadrante = scored_cuadrante
+                if cuadrante_forzado in CANONICAL_QUADRANTS:
+                    cuadrante = cuadrante_forzado
+                elif cuadrantes_forzados:
+                    cuadrante = cuadrantes_forzados[0]
+                if cuadrante_forzado in CANONICAL_QUADRANTS or cuadrantes_forzados:
+                    if cuadrante in ("Promotores", "Latentes"):
+                        poder = max(poder, 4.2)
+                    if cuadrante in ("Promotores", "Defensores"):
+                        interes = max(interes, 4.2)
+                active_quads = [cuadrante]
 
             categoria, capa_wa, correo_func = self._infer_categoria_y_canal(
                 grupo, item["mandatos_recursos"]
             )
             stakeholders.append(
                 StakeholderRecord(
-                    stk_id=f"STK-{idx:02d}",
+                    stk_id=stk_id,
                     grupo=grupo,
                     categoria=categoria,
                     intereses_clave=item["intereses_clave"],
@@ -536,6 +604,9 @@ class StrategicIntelligenceEngine:
                     poder_score=poder,
                     interes_score=interes,
                     cuadrante=cuadrante,
+                    cuadrantes=active_quads,
+                    es_multipanel=es_multipanel,
+                    nota_multipanel=nota_multipanel,
                     cuadrantes_originales=matched_quads,
                     capa_whatsapp=capa_wa,
                     correo_funcional=correo_func,
@@ -544,16 +615,19 @@ class StrategicIntelligenceEngine:
             )
 
         matriz_2x2 = {
-            q: [asdict(s) for s in stakeholders if s.cuadrante == q]
-            for q in ("Promotores", "Latentes", "Defensores", "Indiferentes")
+            q: [asdict(s) for s in stakeholders if q in s.cuadrantes]
+            for q in CANONICAL_QUADRANTS
         }
 
         return {
             "total_stakeholders": len(stakeholders),
+            "total_asignaciones_panel": sum(len(v) for v in matriz_2x2.values()),
+            "modo_multipanel": allow_multi_quadrant,
             "stakeholders": [asdict(s) for s in stakeholders],
             "matriz_poder_interes": matriz_2x2,
             "auditoria_matriz": {
-                "duplicados_resueltos": duplicados_detectados,
+                "actores_multipanel": actores_multipanel,
+                "duplicados_resueltos": duplicados_detectados if not allow_multi_quadrant else [],
                 "huerfanos_clasificados": huerfanos_detectados,
                 "agregados_desde_contexto": [
                     s.grupo for s in stakeholders if s.origen == "contexto_operativo"
@@ -966,11 +1040,11 @@ class StrategicIntelligenceEngine:
     def diff_reports(current: Dict[str, Any], previous: Dict[str, Any]) -> Dict[str, Any]:
         """Compara un dataset estratégico actual contra el corte anterior."""
         prev_stks = {
-            _norm_key(s["grupo"]): s["cuadrante"]
+            _norm_key(s["grupo"]): sorted(s.get("cuadrantes") or [s["cuadrante"]])
             for s in previous.get("stakeholders", {}).get("stakeholders", [])
         }
         curr_stks = {
-            _norm_key(s["grupo"]): s["cuadrante"]
+            _norm_key(s["grupo"]): sorted(s.get("cuadrantes") or [s["cuadrante"]])
             for s in current.get("stakeholders", {}).get("stakeholders", [])
         }
 
@@ -988,11 +1062,11 @@ class StrategicIntelligenceEngine:
             {
                 "grupo": s["grupo"],
                 "antes": prev_stks[_norm_key(s["grupo"])],
-                "despues": s["cuadrante"],
+                "despues": sorted(s.get("cuadrantes") or [s["cuadrante"]]),
             }
             for s in current.get("stakeholders", {}).get("stakeholders", [])
             if _norm_key(s["grupo"]) in prev_stks
-            and prev_stks[_norm_key(s["grupo"])] != s["cuadrante"]
+            and prev_stks[_norm_key(s["grupo"])] != sorted(s.get("cuadrantes") or [s["cuadrante"]])
         ]
 
         prev_prb = {_norm_key(p["titulo"]) for p in previous.get("problemas", {}).get("problemas", [])}
@@ -1039,6 +1113,7 @@ class StrategicIntelligenceEngine:
         context_path: Optional[Path] = None,
         previous_json_path: Optional[Path] = None,
         anonymize: bool = False,
+        allow_multi_quadrant: bool = True,
     ) -> Dict[str, Any]:
         """Orquesta la ingesta y el descubrimiento completo Stakeholders -> Problemas -> Soluciones."""
         context_data: Optional[Dict[str, Any]] = None
@@ -1050,7 +1125,11 @@ class StrategicIntelligenceEngine:
                 context_data = json.loads(raw_ctx)
 
         bundle = self.ingest_research_bundle(source_path)
-        stk_res = self.discover_stakeholders(bundle, context_data=context_data)
+        stk_res = self.discover_stakeholders(
+            bundle,
+            context_data=context_data,
+            allow_multi_quadrant=allow_multi_quadrant,
+        )
         prb_res = self.discover_problems(bundle, stk_res["stakeholders"], context_data=context_data)
         sol_res = self.synthesize_solutions(
             bundle, stk_res["stakeholders"], prb_res, context_data=context_data
@@ -1058,7 +1137,7 @@ class StrategicIntelligenceEngine:
 
         report: Dict[str, Any] = {
             "meta": {
-                "version_motor": "1.0.0",
+                "version_motor": "1.1.0",
                 "empresa": (context_data or {}).get("empresa", "[Nombre_Empresa]"),
                 "periodo": (context_data or {}).get("periodo", "2026-II"),
                 "nicho": (context_data or {}).get("nicho", "servicios"),
@@ -1091,7 +1170,7 @@ class StrategicIntelligenceEngine:
 
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Motor de Inteligencia Estratégica Enterprise-OS (Stakeholders, Problemas y Soluciones)."
+        description="Motor de Inteligencia Estratégica Enterprise-OS (Stakeholders Multi-Panel, Problemas y Soluciones)."
     )
     sub = parser.add_subparsers(dest="command", required=True)
     p_an = sub.add_parser("analyze", help="Ejecuta extracción y análisis estratégico desde .zip o carpeta")
@@ -1100,6 +1179,11 @@ def main(argv: Optional[List[str]] = None) -> int:
     p_an.add_argument("--previous-json", type=Path, default=None, help="Dataset JSON del corte anterior para diff")
     p_an.add_argument("--output", type=Path, required=True, help="Archivo JSON de salida")
     p_an.add_argument("--anonymize", action="store_true", help="Anonimiza datos propios para Plantilla Maestra")
+    p_an.add_argument(
+        "--single-quadrant",
+        action="store_true",
+        help="Fuerza un único cuadrante 2x2 por stakeholder (desactiva el modo Multi-Panel por defecto)",
+    )
 
     args = parser.parse_args(argv)
     if args.command == "analyze":
@@ -1109,6 +1193,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             context_path=args.context_json,
             previous_json_path=args.previous_json,
             anonymize=args.anonymize,
+            allow_multi_quadrant=not args.single_quadrant,
         )
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -1118,6 +1203,8 @@ def main(argv: Optional[List[str]] = None) -> int:
                     "status": "ok",
                     "output": str(args.output),
                     "stakeholders": report["stakeholders"]["total_stakeholders"],
+                    "asignaciones_panel": report["stakeholders"]["total_asignaciones_panel"],
+                    "modo_multipanel": report["stakeholders"]["modo_multipanel"],
                     "problemas": report["problemas"]["total_problemas"],
                     "soluciones": report["soluciones"]["total_soluciones"],
                 },

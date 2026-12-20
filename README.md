@@ -124,13 +124,23 @@ Luego abre `http://localhost:8080` en tu navegador.
 
 ### 3.7 Descubrimiento Estratégico e Informe Semestral (`analyze-strategy`)
 ```bash
-# Extrae Stakeholders, Matriz 2x2 depurada, Problemas, Soluciones y genera DOCX/XLSX/HTML/MD
+# Extrae Stakeholders (Multi-Panel 2x2 por defecto), Problemas, Soluciones y genera DOCX/XLSX/HTML/MD/JSON
 python src/enterprise_agent.py analyze-strategy \
   --source ruta/investigacion.zip \
-  --context-json ruta/contexto_semestral.json \
+  --context-json config/templates/contexto_estrategico_plantilla.json \
   --output-dir ruta/entregables_semestre
+
+# Opcional: forzar un único cuadrante 2x2 por actor (--single-quadrant) o anonimizar (--anonymize)
+python src/enterprise_agent.py analyze-strategy \
+  --source ruta/investigacion.zip \
+  --single-quadrant \
+  --anonymize \
+  --output-dir ruta/plantilla_anonimizada
 ```
-Ver detalles en [docs/metodologia_inteligencia_estrategica.md](docs/metodologia_inteligencia_estrategica.md).
+Skills reutilizables para otras empresas:
+- [skills/skill_inteligencia_estrategica.md](skills/skill_inteligencia_estrategica.md) (cuestionario de onboarding, prompt 6 paneles, regla Multi-Panel 2x2 y diff semestral).
+- [skills/skill_generador_informes_corporativos.md](skills/skill_generador_informes_corporativos.md) (manual de marca con `design_tokens.json`, exportación DOCX/XLSX/HTML/PDF y publicación en Drive).
+- [docs/metodologia_inteligencia_estrategica.md](docs/metodologia_inteligencia_estrategica.md).
 
 ---
 

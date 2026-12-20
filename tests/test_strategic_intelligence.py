@@ -64,13 +64,12 @@ def _build_synthetic_research_zip(tmp_path: Path) -> Path:
     ])
     wb_stk.save(src_dir / "STAKEHOLDERS.xlsx")
 
-    # 2. Matriz Poder vs. Interés.xlsx (con 1 duplicado y 1 huérfano)
+    # 2. Matriz Poder vs. Interés.xlsx (Clientes PYME multi-panel y Autoridad Transporte huérfano)
     wb_mat = openpyxl.Workbook()
     ws_m = wb_mat.active
     ws_m.append(["Cuadrante", "Grupo (Stakeholder)"])
     ws_m.append(["Promotores (Alto Poder / Alto Interés)", "Gerencia y Socios, Clientes PYME, Autoridad Reguladora"])
     ws_m.append(["Defensores (Bajo Poder / Alto Interés)", "Clientes PYME"])
-    # Autoridad Transporte queda intencionalmente huérfano
     wb_mat.save(src_dir / "Matriz Poder vs. Interés.xlsx")
 
     # 3. MARCO_LOGICO.xlsx
@@ -125,7 +124,7 @@ def _build_synthetic_research_zip(tmp_path: Path) -> Path:
     return zip_path
 
 
-def test_strategic_intelligence_discovers_audits_diffs_and_anonymizes(tmp_path: Path):
+def test_strategic_intelligence_multipanel_default_diffs_and_anonymizes(tmp_path: Path):
     zip_path = _build_synthetic_research_zip(tmp_path)
     ctx_path = tmp_path / "contexto.json"
     ctx_path.write_text(
@@ -143,7 +142,8 @@ def test_strategic_intelligence_discovers_audits_diffs_and_anonymizes(tmp_path: 
                         "mandatos_recursos": "Apertura de cuenta y recaudo",
                         "estrategia_participacion": "Radicación documental",
                         "estrategia_gestion": "Mantener satisfechos",
-                        "cuadrante": "Latentes",
+                        "cuadrantes": ["Latentes", "Promotores"],
+                        "nota_multipanel": "Promotor durante onboarding y Latente en operación estable.",
                     }
                 ],
             }
@@ -155,11 +155,24 @@ def test_strategic_intelligence_discovers_audits_diffs_and_anonymizes(tmp_path: 
     dataset = engine.analyze(source_path=zip_path, context_path=ctx_path)
 
     stk_block = dataset["stakeholders"]
-    # 4 de Excel + 1 de contexto = 5
+    # 4 de Excel + 1 de contexto = 5 únicos; PYME en 2 paneles y Banco en 2 paneles => 7 asignaciones
+    assert stk_block["modo_multipanel"] is True
     assert stk_block["total_stakeholders"] == 5
+    assert stk_block["total_asignaciones_panel"] == 7
+
+    pyme = next(s for s in stk_block["stakeholders"] if "PYME" in s["grupo"])
+    assert pyme["cuadrantes"] == ["Promotores", "Defensores"]
+    assert pyme["es_multipanel"] is True
+    assert any(s["grupo"] == pyme["grupo"] for s in stk_block["matriz_poder_interes"]["Promotores"])
+    assert any(s["grupo"] == pyme["grupo"] for s in stk_block["matriz_poder_interes"]["Defensores"])
+
+    banco = next(s for s in stk_block["stakeholders"] if "Bancaria" in s["grupo"])
+    assert banco["cuadrantes"] == ["Promotores", "Latentes"]
+    assert banco["es_multipanel"] is True
+
     audit = stk_block["auditoria_matriz"]
-    assert len(audit["duplicados_resueltos"]) == 1
-    assert "Clientes PYME" in audit["duplicados_resueltos"][0]["grupo"]
+    assert audit["duplicados_resueltos"] == []
+    assert len(audit["actores_multipanel"]) == 2
     assert "Autoridad Transporte" in audit["huerfanos_clasificados"]
     assert "Entidad Bancaria Corporativa" in audit["agregados_desde_contexto"]
 
@@ -169,14 +182,29 @@ def test_strategic_intelligence_discovers_audits_diffs_and_anonymizes(tmp_path: 
     assert "Alternativa A" in dataset["soluciones"]["conciliacion_estrategica"]
     assert len(dataset["soluciones"]["backlog_accionable"]) > 0
 
-    # Diff contra corte previo simulado (sin el actor de contexto)
-    prev_dataset = engine.analyze(source_path=zip_path)
+    # Diff contra corte previo simulado (sin el actor de contexto y en modo single-quadrant)
+    prev_dataset = engine.analyze(source_path=zip_path, allow_multi_quadrant=False)
     diff = engine.diff_reports(dataset, prev_dataset)
     assert "Entidad Bancaria Corporativa" in diff["nuevos_stakeholders"]
+    assert any("PYME" in c["grupo"] for c in diff["cambios_cuadrante"])
 
     # Anonimización
     anon = engine.analyze(source_path=zip_path, context_path=ctx_path, anonymize=True)
     assert anon["meta"]["empresa"] == "[Nombre_Empresa]"
+
+
+def test_single_quadrant_consolidation_mode_optional(tmp_path: Path):
+    zip_path = _build_synthetic_research_zip(tmp_path)
+    engine = StrategicIntelligenceEngine()
+    dataset = engine.analyze(source_path=zip_path, allow_multi_quadrant=False)
+
+    stk_block = dataset["stakeholders"]
+    assert stk_block["modo_multipanel"] is False
+    assert stk_block["total_stakeholders"] == 4
+    assert stk_block["total_asignaciones_panel"] == 4
+    assert len(stk_block["auditoria_matriz"]["duplicados_resueltos"]) == 1
+    assert "Clientes PYME" in stk_block["auditoria_matriz"]["duplicados_resueltos"][0]["grupo"]
+    assert stk_block["auditoria_matriz"]["actores_multipanel"] == []
 
 
 def test_corporate_report_generator_and_agent_cli(tmp_path: Path):
@@ -190,6 +218,8 @@ def test_corporate_report_generator_and_agent_cli(tmp_path: Path):
         fecha_corte="2026-12-17",
     )
     assert res["status"] == "ok"
+    assert res["modo_multipanel"] is True
+    assert res["asignaciones_panel"] == 5  # 4 únicos + Clientes PYME en 2 paneles
     archivos = res["archivos_generados"]
     for key in (
         "mapa_stakeholders_docx",
@@ -202,7 +232,7 @@ def test_corporate_report_generator_and_agent_cli(tmp_path: Path):
     ):
         assert Path(archivos[key]).exists()
 
-    # Verificar pestañas del Excel generado
+    # Verificar pestañas y columnas multi-panel del Excel generado
     wb = openpyxl.load_workbook(archivos["matriz_analitica_xlsx"])
     assert wb.sheetnames == [
         "01_Mapa_Stakeholders",
@@ -212,10 +242,29 @@ def test_corporate_report_generator_and_agent_cli(tmp_path: Path):
         "05_Soluciones_y_Alternativas",
         "06_Trazabilidad_y_Backlog",
     ]
-    # Verificar uso de tokens de diseño en HTML
+    ws_stk = wb["01_Mapa_Stakeholders"]
+    headers = [c.value for c in ws_stk[1]]
+    assert "Cuadrantes_2x2" in headers
+    assert "Es_MultiPanel" in headers
+
+    # Verificar uso de tokens de diseño y etiqueta Multi-Panel en HTML
     html_text = Path(archivos["panel_ejecutivo_html"]).read_text(encoding="utf-8")
     assert "#0F4C5C" in html_text
+    assert "Multi-Panel" in html_text
 
-    # Verificar CLI directo de CorporateReportGenerator
+    # Verificar conversor markdown_to_branded_docx y plantilla JSON reutilizable
     gen = CorporateReportGenerator()
     assert gen.colors["primary"] == "#0F4C5C"
+    docx_skill = gen.markdown_to_branded_docx(
+        md_path=Path("skills/skill_inteligencia_estrategica.md"),
+        docx_path=tmp_path / "skill_test.docx",
+        title="Skill Test",
+        subtitle="Subtitulo Test",
+    )
+    assert docx_skill.exists() and docx_skill.stat().st_size > 5000
+
+    tpl_path = Path("config/templates/contexto_estrategico_plantilla.json")
+    assert tpl_path.exists()
+    tpl = json.loads(tpl_path.read_text(encoding="utf-8"))
+    assert tpl["empresa"] == "[Nombre_Empresa]"
+    assert any(isinstance(s.get("cuadrantes"), list) and len(s["cuadrantes"]) >= 2 for s in tpl["extra_stakeholders"])
