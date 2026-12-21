@@ -934,6 +934,58 @@ class EnterpriseAgent:
             "archivos_generados": archivos,
         }
 
+    def sincronizar_base_datos_sql(
+        self,
+        db_path: Path,
+        dataset_path: Path,
+        accounting_json_path: Optional[Path] = None,
+        nit: str = "[NIT]",
+        moneda: str = "COP",
+        empresa_id: Optional[str] = None,
+        export_summary_path: Optional[Path] = None,
+    ) -> Dict[str, Any]:
+        """Carga un dataset estratégico y movimientos contables hacia SQLite compatible con PostgreSQL."""
+        from src.database import EnterpriseDatabase
+
+        dataset = json.loads(Path(dataset_path).read_text(encoding="utf-8"))
+        movimientos: Optional[List[Dict[str, Any]]] = None
+        if accounting_json_path and Path(accounting_json_path).exists():
+            raw_acct = json.loads(Path(accounting_json_path).read_text(encoding="utf-8"))
+            movimientos = raw_acct.get("movimientos", raw_acct) if isinstance(raw_acct, dict) else raw_acct
+
+        with EnterpriseDatabase(db_path=db_path) as db:
+            sync_res = db.sync_from_strategic_dataset(
+                dataset=dataset,
+                empresa_id=empresa_id,
+                nit=nit,
+                moneda=moneda,
+                movimientos=movimientos,
+            )
+            if export_summary_path:
+                summary = {
+                    "sincronizacion": sync_res,
+                    "consultas": db.run_all_executive_queries(empresa_id=sync_res["empresa_id"]),
+                }
+                export_p = Path(export_summary_path)
+                export_p.parent.mkdir(parents=True, exist_ok=True)
+                export_p.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+                sync_res["resumen_exportado"] = str(export_p)
+        return sync_res
+
+    def consultar_base_datos_sql(
+        self,
+        db_path: Path,
+        query_name: str = "all",
+        empresa_id: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """Ejecuta una o todas las consultas SQL directivas sobre la base de datos SQLite."""
+        from src.database import EnterpriseDatabase
+
+        with EnterpriseDatabase(db_path=db_path) as db:
+            if query_name == "all":
+                return db.run_all_executive_queries(empresa_id=empresa_id)
+            return {query_name: db.run_query(query_name, empresa_id=empresa_id)}
+
 
 def _interactive_prompt(prompt_text: str, default: str) -> str:
     resp = input(f"{prompt_text} [{default}]: ").strip()
@@ -1003,6 +1055,31 @@ def main(argv: Optional[List[str]] = None) -> int:
         action="store_true",
         help="Fuerza un único cuadrante 2x2 por stakeholder (desactiva el modo Multi-Panel por defecto)",
     )
+
+    p_dbsync = subparsers.add_parser(
+        "db-sync",
+        help="Carga dataset estratégico, roles de agente, stakeholders Multi-Panel y contabilidad en SQLite",
+    )
+    p_dbsync.add_argument("--db", type=Path, required=True, help="Ruta al archivo SQLite (.db)")
+    p_dbsync.add_argument("--dataset", type=Path, required=True, help="Ruta al JSON estratégico")
+    p_dbsync.add_argument("--accounting-json", type=Path, default=None, help="JSON opcional de movimientos contables")
+    p_dbsync.add_argument("--nit", default="[NIT]", help="NIT o identificación fiscal")
+    p_dbsync.add_argument("--moneda", default="COP", help="Moneda base")
+    p_dbsync.add_argument("--empresa-id", default=None, help="ID de empresa opcional")
+    p_dbsync.add_argument("--export-summary", type=Path, default=None, help="Exporta JSON con resultados Q1..Q6")
+
+    p_dbq = subparsers.add_parser(
+        "db-query",
+        help="Ejecuta consultas SQL directivas (salud financiera, proyección clientes, ataque 100% ESG/Sustentabilidad)",
+    )
+    p_dbq.add_argument("--db", type=Path, required=True, help="Ruta al archivo SQLite (.db)")
+    p_dbq.add_argument(
+        "--query",
+        default="all",
+        choices=("all", "financiera", "crecimiento", "stakeholders", "roles", "ataque_100", "pilares"),
+        help="Consulta directiva a ejecutar",
+    )
+    p_dbq.add_argument("--empresa-id", default=None, help="Filtrar por empresa_id")
 
     args = parser.parse_args(argv)
     agent = EnterpriseAgent()
@@ -1138,6 +1215,28 @@ def main(argv: Optional[List[str]] = None) -> int:
             anonymize=args.anonymize,
             fecha_corte=args.fecha,
             allow_multi_quadrant=not args.single_quadrant,
+        )
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+        return 0
+
+    if args.command == "db-sync":
+        res = agent.sincronizar_base_datos_sql(
+            db_path=args.db,
+            dataset_path=args.dataset,
+            accounting_json_path=args.accounting_json,
+            nit=args.nit,
+            moneda=args.moneda,
+            empresa_id=args.empresa_id,
+            export_summary_path=args.export_summary,
+        )
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+        return 0
+
+    if args.command == "db-query":
+        res = agent.consultar_base_datos_sql(
+            db_path=args.db,
+            query_name=args.query,
+            empresa_id=args.empresa_id,
         )
         print(json.dumps(res, ensure_ascii=False, indent=2))
         return 0

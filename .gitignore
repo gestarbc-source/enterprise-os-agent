@@ -19,10 +19,13 @@ __pycache__/
 .coverage
 htmlcov/
 
-# Datos de ejecución local, instancias y respaldos de usuario
+# Datos de ejecución local, instancias, bases de datos y respaldos de usuario
 instances/
 backups/
 data/runtime/
+*.db
+*.sqlite
+*.sqlite3
 
 # Sistema operativo y editores
 .DS_Store

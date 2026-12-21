@@ -142,6 +142,24 @@ Skills reutilizables para otras empresas:
 - [skills/skill_generador_informes_corporativos.md](skills/skill_generador_informes_corporativos.md) (manual de marca con `design_tokens.json`, exportación DOCX/XLSX/HTML/PDF y publicación en Drive).
 - [docs/metodologia_inteligencia_estrategica.md](docs/metodologia_inteligencia_estrategica.md).
 
+### 3.8 Base de Datos SQL y Consultas Directivas (`db-sync` / `db-query`)
+Incluye esquemas compatibles **SQLite 3.x** ([sql/schema_sqlite.sql](sql/schema_sqlite.sql)) para operación local en PC y **PostgreSQL 15+ con Row-Level Security (RLS)** ([sql/schema_postgres.sql](sql/schema_postgres.sql)) para producción multiempresa, más 6 consultas ejecutivas ([sql/queries_directivas.sql](sql/queries_directivas.sql)):
+
+```bash
+# 1) Crear/sincronizar BD SQLite local con roles de agente, stakeholders Multi-Panel, contabilidad y KPIs
+python src/enterprise_agent.py db-sync \
+  --db ./instances/mi_empresa/enterprise_os.db \
+  --dataset ./ruta/DIR_REP_Dataset-Inteligencia-Estrategica.json \
+  --nit "[NIT]" \
+  --moneda COP \
+  --export-summary ./instances/mi_empresa/sql_resumen_ejecutivo.json
+
+# 2) Ejecutar consultas directivas (all | financiera | crecimiento | stakeholders | roles | ataque_100 | pilares)
+python src/enterprise_agent.py db-query \
+  --db ./instances/mi_empresa/enterprise_os.db \
+  --query ataque_100
+```
+
 ---
 
 ## 4. Integración con Google Drive / Sheets y Notion Hub

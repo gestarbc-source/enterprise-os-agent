@@ -41,14 +41,14 @@ jobs:
 
       - name: Auditoría rápida anti-secretos en el repositorio
         run: |
-          if git ls-files | grep -E '(^\.env$|credentials.*\.json$|service_account.*\.json$|\.pem$|\.key$)'; then
+          if git ls-files | grep -E '(^\.env$|credentials.*\.json$|service_account.*\.json$|\.pem$|\.key$|\.db$|\.sqlite3?$)'; then
             echo "ERROR: Archivo sensible detectado en seguimiento Git."
             exit 1
           fi
 
       - name: Compilar módulos Python y ejecutar pytest
         run: |
-          python -m py_compile src/sync_tokens.py src/google_workspace.py src/enterprise_agent.py src/models/*.py src/workflows/*.py skills/*.py
+          python -m py_compile src/sync_tokens.py src/google_workspace.py src/database.py src/enterprise_agent.py src/models/*.py src/workflows/*.py skills/*.py
           pytest -v
 
       - name: Publicar artefacto estático web/
